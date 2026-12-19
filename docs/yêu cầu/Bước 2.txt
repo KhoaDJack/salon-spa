@@ -1,0 +1,40 @@
+1. Khách hàng (Client / Guest / Customer)
+Là người sử dụng hệ thống trên giao diện public để tìm hiểu dịch vụ và đặt lịch hẹn.
+Tra cứu thông tin:
+Xem danh sách dịch vụ, bảng giá và thời lượng thực hiện của từng dịch vụ.
+Xem danh sách thông tin nhân viên/thợ phục vụ (nếu có).
+Đặt lịch hẹn:
+Chọn dịch vụ, chọn ngày, chọn khung giờ phù hợp và chọn nhân viên phục vụ mong muốn.
+Điền thông tin cá nhân/liên hệ để xác nhận đặt lịch.
+Quản lý lịch hẹn cá nhân:
+Tra cứu, xem danh sách các lịch hẹn đã đặt.
+Theo dõi trạng thái lịch hẹn (Chờ duyệt, Đã xác nhận, Đã hoàn thành, Đã hủy).
+Yêu cầu hủy hoặc thay đổi lịch hẹn (theo quy định hệ thống).
+
+2. Nhân viên (Staff / Thợ phục vụ)
+Là người làm việc tại tiệm tóc/spa, tiếp nhận và thực hiện lịch hẹn cho khách hàng.
+Xác thực:
+Đăng nhập / Đăng xuất hệ thống quản trị.
+Quản lý công việc & Lịch hẹn:
+Xem danh sách các lịch hẹn được phân công hoặc lịch hẹn hôm nay.
+Cập nhật trạng thái lịch hẹn (Đã xác nhận, Đang thực hiện, Đã hoàn thành).
+Quản lý lịch làm việc:
+Xem ca làm việc và lịch phân công của cá nhân.
+
+3. Quản trị viên (Admin / Chủ tiệm)
+Là người quản lý toàn bộ hệ thống vận hành, nhân sự, dịch vụ và thống kê kinh doanh.
+Quản lý tài khoản & Phân quyền:
+Đăng nhập / Đăng xuất hệ thống.
+Quản lý tài khoản và phân quyền người dùng (Tạo tài khoản nhân viên, cấp quyền access).
+Quản lý Lịch hẹn (Toàn hệ thống):
+Theo dõi toàn bộ lịch hẹn trên hệ thống (dạng danh sách hoặc giao diện lịch - FullCalendar).
+Tiếp nhận, duyệt lịch, điều chỉnh nhân viên phục vụ hoặc hủy lịch hẹn.
+Xử lý và kiểm soát tình trạng xung đột/trùng lịch.
+Quản lý Danh mục Dịch vụ:
+Thêm, sửa, xóa (CRUD) các dịch vụ.
+Cập nhật thông tin giá tiền, thời lượng thực hiện, mô tả dịch vụ.
+Quản lý Nhân viên:
+Thêm, sửa, xóa thông tin thợ/nhân viên.
+Bố trí, sắp xếp ca làm việc cho nhân viên.
+Báo cáo & Thống kê:
+Xem thống kê tổng quan (Đếm số lịch hẹn theo ngày/tuần/tháng, danh sách lịch hẹn hôm nay).

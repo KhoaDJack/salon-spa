@@ -1,0 +1,545 @@
+Actor: Khách hàng (Client / Guest / Customer) 
+User Story 1: Xem danh sách dịch vụ
+Tôi là: Khách hàng
+Tôi muốn: Xem danh sách đầy đủ các dịch vụ chăm sóc tóc và spa có sẵn trên trang web
+Để làm gì: Nắm bắt được các dịch vụ mà tiệm đang cung cấp trước khi quyết định đặt lịch
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang hiển thị danh sách tất cả các dịch vụ đang hoạt động dưới dạng lưới (grid) hoặc danh sách gọn gàng.
+Mỗi dịch vụ hiển thị đầy đủ thông tin: Tên dịch vụ, ảnh minh họa, giá tiền (VNĐ) và thời lượng thực hiện (ví dụ: phút/giờ).
+Giao diện đáp ứng tốt (responsive) trên cả thiết bị di động (mobile) và máy tính (desktop).
+
+User Story 2: Xem chi tiết dịch vụ
+Tôi là: Khách hàng
+Tôi muốn: Nhấp vào xem thông tin chi tiết của một dịch vụ cụ thể
+Để làm gì: Hiểu rõ hơn về mô tả công việc, các bước thực hiện và lưu ý của dịch vụ đó
+Điều kiện chấp nhận (Acceptance Criteria):
+Khi người dùng bấm vào một dịch vụ, hệ thống chuyển hướng hoặc mở popup hiển thị trang chi tiết.
+Hiển thị thông tin mở rộng bao gồm mô tả chi tiết, hình ảnh phóng to và các dịch vụ đi kèm (nếu có).
+Có sẵn nút "Đặt lịch ngay" ở trang chi tiết để khách hàng dễ dàng chuyển sang bước đặt hẹn.
+
+User Story 3: Xem danh sách nhân viên / thợ phục vụ
+Tôi là: Khách hàng
+Tôi muốn: Xem danh sách thông tin về các nhân viên/thợ làm việc tại tiệm
+Để làm gì: Lựa chọn thợ cắt tóc hoặc chuyên viên spa mà mình yêu thích hoặc tin tưởng
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang danh sách nhân viên hiển thị ảnh đại diện, họ tên và kỹ năng/chuyên môn chính (ví dụ: Tạo mẫu tóc nam, Gội đầu dưỡng sinh,...).
+Cho phép khách hàng xem lịch trình làm việc trống cơ bản của từng nhân viên (nếu hệ thống hỗ trợ).
+
+User Story 4: Tra cứu dịch vụ theo từ khóa hoặc danh mục
+Tôi là: Khách hàng
+Tôi muốn: Sử dụng thanh tìm kiếm hoặc bộ lọc danh mục (ví dụ: Cắt tóc, Uốn/Duỗi, Chăm sóc da, Massage)
+Để làm gì: Nhanh chóng tìm thấy dịch vụ mong muốn mà không phải cuộn xem toàn bộ danh sách dài
+Điều kiện chấp nhận (Acceptance Criteria):
+Có ô tìm kiếm văn bản (search box) cho phép nhập từ khóa tên dịch vụ.
+Có các nút lọc theo danh mục chính để lọc nhanh kết quả.
+Kết quả tìm kiếm tự động cập nhật (hoặc khi bấm enter) hiển thị chính xác các dịch vụ khớp với từ khóa/danh mục, nếu không tìm thấy hiển thị thông báo "Không tìm thấy dịch vụ phù hợp".
+
+User Story 5: Chọn dịch vụ để bắt đầu đặt lịch
+Tôi là: Khách hàng
+Tôi muốn: Thêm một hoặc nhiều dịch vụ vào giỏ hàng/phiếu đặt lịch của mình
+Để làm gì: Chuẩn bị sẵn danh sách các dịch vụ muốn sử dụng trong cùng một khung giờ hẹn
+Điều kiện chấp nhận (Acceptance Criteria):
+Khách hàng có thể tích chọn/thêm dịch vụ từ trang danh sách hoặc trang chi tiết.
+Hệ thống hiển thị tóm tắt danh sách các dịch vụ đã chọn kèm tổng số tiền tạm tính và tổng thời lượng dự kiến.
+Cho phép người dùng dễ dàng xóa bớt dịch vụ khỏi danh sách đã chọn nếu thay đổi ý định.
+
+User Story 6: Chọn ngày và khung giờ đặt lịch
+Tôi là: Khách hàng
+Tôi muốn: Chọn ngày và khung giờ hẹn mong muốn từ lịch hiển thị trực quan
+Để làm gì: Chủ động sắp xếp thời gian cá nhân phù hợp với lịch rảnh của bản thân
+Điều kiện chấp nhận (Acceptance Criteria):
+Hệ thống hiển thị lịch chọn ngày (DatePicker) và danh sách các khung giờ (Slot) có sẵn trong ngày được chọn.
+Khách hàng không thể chọn các ngày hoặc giờ đã qua trong quá khứ.
+Chỉ những khung giờ tiệm còn mở cửa và còn chỗ mới hiển thị ở trạng thái có thể chọn (active).
+
+User Story 7: Chọn nhân viên/thợ phục vụ mong muốn
+Tôi là: Khách hàng
+Tôi muốn: Lựa chọn thợ cụ thể hoặc chọn tùy chọn "Hệ thống tự sắp xếp" cho lịch hẹn
+Để làm gì: Được phục vụ bởi thợ quen thuộc hoặc tiết kiệm thời gian chọn lựa
+Điều kiện chấp nhận (Acceptance Criteria):
+Hệ thống hiển thị danh sách nhân viên đang có ca làm việc và rảnh trong khung giờ khách hàng đã chọn.
+Nếu nhân viên A đã có lịch trùng trong khung giờ đó, tên nhân viên A sẽ bị ẩn hoặc vô hiệu hóa (disabled).
+Nếu chọn "Hệ thống tự sắp xếp", hệ thống sẽ tự động gán một nhân viên đang rảnh phù hợp.
+
+User Story 8: Tự động kiểm tra và ngăn chặn trùng lịch (Xung đột thời gian)
+Tôi là: Khách hàng
+Tôi muốn: Hệ thống tự động kiểm tra thời lượng dịch vụ và khóa các khung giờ bị trùng
+Để làm gì: Tránh trường hợp đặt lịch thành công nhưng tiệm không thể phục vụ do trùng giờ với người khác
+Điều kiện chấp nhận (Acceptance Criteria):
+1.Khi dịch vụ đã chọn có thời lượng X phút (ví dụ: 60 phút), hệ thống sẽ tính toán và giữ chỗ đủ $X$ phút bắt đầu từ giờ hẹn.
+2.Nếu một nhân viên đã có lịch từ 09:00 - 10:00, khách hàng khác chọn nhân viên đó sẽ không thể chọn khung giờ bắt đầu từ 09:00 đến trước 10:00.
+3.Hệ thống hiển thị thông báo rõ ràng "Khung giờ hoặc nhân viên này đã có lịch đặt, vui lòng chọn khung giờ/nhân viên khác" nếu xảy ra va chạm dữ liệu theo thời gian thực (real-time/submit).
+
+User Story 9: Điền thông tin cá nhân và thông tin liên hệ
+Tôi là: Khách hàng
+Tôi muốn: Nhập thông tin cá nhân (Họ tên, Số điện thoại, Email, Ghi chú thêm) khi hoàn tất đặt lịch
+Để làm gì: Tiệm tóc/spa có thông tin liên hệ xác nhận lịch hẹn và phục vụ đúng người
+Điều kiện chấp nhận (Acceptance Criteria):
+1.Biểu mẫu (form) yêu cầu bắt buộc các trường: Họ và tên, Số điện thoại.
+2.Hệ thống kiểm tra định dạng số điện thoại hợp lệ (đủ số, đúng định dạng tại Việt Nam).
+3.Trường Ghi chú cho phép khách hàng nhập yêu cầu đặc biệt (ví dụ: dị ứng chất tẩy, yêu cầu làm yên tĩnh,...).
+
+User Story 10: Xem lại tóm tắt lịch hẹn trước khi xác nhận gửi
+Tôi là: Khách hàng
+Tôi muốn: Xem bảng tóm tắt toàn bộ thông tin đặt lịch (Dịch vụ, Thợ, Ngày giờ, Tổng tiền, Thông tin liên hệ) ở bước cuối
+Để làm gì: Rà soát và kiểm tra kỹ lại toàn bộ thông tin, tránh sai sót trước khi bấm "Xác nhận đặt lịch"
+Điều kiện chấp nhận (Acceptance Criteria):
+Bảng tóm tắt hiển thị rõ ràng: Tên các dịch vụ + giá tiền + thời lượng, Tên thợ phục vụ, Ngày & Khung giờ hẹn, Thông tin khách hàng, Tổng tiền dự kiến.
+Cung cấp nút "Quay lại" để điều chỉnh thông tin nếu phát hiện sai sót mà không làm mất dữ liệu đã nhập.
+Cung cấp nút "Xác nhận đặt lịch" nổi bật để gửi yêu cầu đến hệ thống.
+
+User Story 11: Nhận thông báo xác nhận đặt lịch thành công
+Tôi là: Khách hàng
+Tôi muốn: Hiển thị màn hình thông báo Đặt lịch thành công ngay sau khi hoàn tất bấm xác nhận
+Để làm gì: An tâm rằng hệ thống đã ghi nhận yêu cầu đặt lịch của tôi và nắm được Mã đặt lịch (Booking ID)
+Điều kiện chấp nhận (Acceptance Criteria):
+Hiển thị màn hình "Cảm ơn/Đặt lịch thành công" kèm theo Mã lịch hẹn duy nhất (VD: #BK1002).
+Hiển thị lại toàn bộ thông tin lịch hẹn cùng trạng thái ban đầu là Chờ duyệt (Pending).
+Cung cấp đường dẫn/nút bấm để quay về trang chủ hoặc truy cập trang "Tra cứu lịch hẹn".
+
+User Story 12: Tra cứu lịch hẹn cá nhân bằng Số điện thoại / Mã đặt lịch
+Tôi là: Khách hàng
+Tôi muốn: Nhập Số điện thoại hoặc Mã đặt lịch vào trang tra cứu
+Để làm gì: Tìm lại danh sách các lịch hẹn đã đặt mà không cần bắt buộc phải đăng ký/đăng nhập tài khoản phức tạp
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang tra cứu có ô nhập Số điện thoại hoặc Mã đặt lịch.
+Hệ thống trả về danh sách tất cả các lịch hẹn khớp với thông tin tra cứu.
+Nếu không có lịch hẹn nào tương ứng, hệ thống hiển thị thông báo "Không tìm thấy thông tin lịch hẹn phù hợp".
+
+User Story 13: Theo dõi trạng thái tiến độ của lịch hẹn
+Tôi là: Khách hàng
+Tôi muốn: Theo dõi trực quan trạng thái hiện tại của lịch hẹn cá nhân
+Để làm gì: Biết được lịch hẹn đã được tiệm tiếp nhận, xác nhận hay đã hoàn tất
+Điều kiện chấp nhận (Acceptance Criteria):
+Trạng thái lịch hẹn được gắn nhãn (badge) với màu sắc rõ ràng:
+Chờ duyệt (Màu vàng/cam)
+Đã xác nhận (Màu xanh dương/xanh lá)
+Đã hoàn thành (Màu xám/xanh lá)
+Đã hủy (Màu đỏ)
+Thông tin trạng thái được cập nhật chính xác theo thời gian thực dựa trên xử lý của Admin/Nhân viên.
+
+User Story 14: Yêu cầu Hủy lịch hẹn đã đặt
+Tôi là: Khách hàng
+Tôi muốn: Tự bấm hủy lịch hẹn từ trang tra cứu cá nhân (kèm lý do hủy)
+Để làm gì: Báo cho tiệm biết nếu tôi có đột xuất không thể đến, giúp tiệm giải phóng khung giờ cho khách hàng khác
+Điều kiện chấp nhận (Acceptance Criteria):
+Nút "Hủy lịch hẹn" chỉ xuất hiện đối với các lịch hẹn ở trạng thái Chờ duyệt hoặc Đã xác nhận.
+Khách hàng chỉ được phép hủy trước giờ hẹn một khoảng thời gian quy định (ví dụ: tối thiểu trước 2 tiếng).
+Yêu cầu nhập lý do hủy ngắn gọn trước khi xác nhận hủy; sau khi xác nhận, trạng thái lịch đổi sang Đã hủy.
+
+User Story 15: Đăng ký / Đăng nhập tài khoản khách hàng (Tùy chọn)
+Tôi là: Khách hàng
+Tôi muốn: Đăng ký và đăng nhập tài khoản bằng Số điện thoại/Email và Mật khẩu
+Để làm gì: Quản lý toàn bộ lịch sử đặt lịch dễ dàng hơn mà không cần nhập lại thông tin cá nhân cho mỗi lần đặt
+Điều kiện chấp nhận (Acceptance Criteria):
+Form đăng ký yêu cầu nhập: Họ tên, Số điện thoại, Mật khẩu.
+Hệ thống kiểm tra trùng lặp Số điện thoại/Email khi đăng ký.
+Sau khi đăng nhập thành công, các thông tin Họ tên, SĐT sẽ tự động điền (auto-fill) vào form đặt lịch ở các lần sau.
+
+User Story 16: Xem lịch sử các chuyến đặt lịch đã hoàn thành
+Tôi là: Khách hàng (Đã đăng nhập)
+Tôi muốn: Xem lại danh sách lịch sử tất cả các lịch hẹn đã từng sử dụng dịch vụ tại tiệm
+Để làm gì: Dễ dàng theo dõi tần suất chăm sóc tóc/spa của bản thân và xem lại các dịch vụ hoặc thợ mình từng chọn
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang cá nhân có mục "Lịch sử đặt lịch" hiển thị danh sách các đơn đặt ở trạng thái Đã hoàn thành và Đã hủy.
+Danh sách sắp xếp theo thứ tự thời gian mới nhất lên đầu.
+Hiển thị chi tiết ngày giờ, tên dịch vụ, thợ phục vụ và tổng chi phí đã thanh toán của từng lần sử dụng dịch vụ.
+
+User Story 17: Đặt lại dịch vụ từ lịch sử (Re-booking)
+Tôi là: Khách hàng (Đã đăng nhập)
+Tôi muốn: Nút "Đặt lại" ngay tại một đơn đặt lịch cũ trong phần lịch sử
+Để làm gì: Bỏ qua bước chọn lại từng dịch vụ và thợ quen thuộc, giúp thao tác đặt lịch cho lần sau nhanh chóng hơn
+Điều kiện chấp nhận (Acceptance Criteria):
+Mỗi đơn đặt trong lịch sử có nút "Đặt lại" (Re-book).
+Khi bấm "Đặt lại", hệ thống tự động đưa các dịch vụ và thợ đã chọn ở đơn cũ vào form đặt lịch mới.
+Khách hàng chỉ cần chọn ngày và khung giờ hẹn mới là có thể hoàn tất đặt lịch.
+
+User Story 18: Đổi/Thay đổi khung giờ hoặc thợ của lịch hẹn đã đặt
+Tôi là: Khách hàng
+Tôi muốn: Yêu cầu đổi ngày, giờ hẹn hoặc đổi thợ phục vụ đối với lịch hẹn chưa diễn ra
+Để làm gì: Điều chỉnh linh hoạt khi lịch trình cá nhân thay đổi mà không cần phải hủy đơn rồi đặt lại từ đầu
+Điều kiện chấp nhận (Acceptance Criteria):
+Chức năng "Thay đổi lịch hẹn" chỉ khả dụng đối với đơn ở trạng thái Chờ duyệt hoặc Đã xác nhận (trước giờ hẹn quy định, VD: trước 3 tiếng).
+Màn hình đổi lịch cho phép chọn lại ngày/giờ/thợ mới và tự động kiểm tra xem khung giờ mới có bị trùng hay không.
+Sau khi xác nhận thay đổi, hệ thống cập nhật lại thông tin lịch hẹn và đổi trạng thái về Chờ duyệt để quản trị viên xác nhận lại.
+
+User Story 19: Nhận nhắc lịch hẹn qua giao diện web / email
+Tôi là: Khách hàng
+Tôi muốn: Nhận được thông báo nhắc nhở về lịch hẹn sắp đến
+Để làm gì: Nhớ lịch và chủ động chuẩn bị thời gian di chuyển đến tiệm đúng giờ
+Điều kiện chấp nhận (Acceptance Criteria):
+Hệ thống hiển thị thông báo nhắc nhở trên giao diện web (hoặc gửi email nếu đăng ký bằng email) trước thời gian hẹn (VD: trước 2 tiếng hoặc 1 ngày).
+Thông báo ghi rõ thông tin: Địa chỉ tiệm, thời gian hẹn, tên thợ phục vụ và mã lịch hẹn.
+
+User Story 20: Đánh giá và để lại phản hồi về dịch vụ
+Tôi là: Khách hàng
+Tôi muốn: Đánh giá số sao (1-5 sao) và viết bình luận sau khi hoàn thành buổi hẹn
+Để làm gì: Đóng góp ý kiến về chất lượng dịch vụ/thợ và giúp tiệm nâng cao chất lượng phục vụ
+Điều kiện chấp nhận (Acceptance Criteria):
+Nút "Đánh giá" chỉ hiển thị đối với các lịch hẹn đã chuyển sang trạng thái Đã hoàn thành.
+Form đánh giá gồm chọn số sao (1 đến 5 sao) và ô nhập nhận xét/bình luận.
+Mỗi lịch hẹn chỉ được gửi đánh giá 1 lần duy nhất.
+
+
+
+
+Actor: Nhân viên (Staff / Thợ phục vụ) 
+User Story 1: Đăng nhập vào hệ thống dành cho nhân viên
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Đăng nhập vào hệ thống bằng tài khoản và mật khẩu do Admin cấp
+Để làm gì: Truy cập vào giao diện quản lý công việc cá nhân một cách an toàn và bảo mật
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang đăng nhập có ô nhập Tên đăng nhập / Email / SĐT và Mật khẩu.
+Hệ thống kiểm tra thông tin đăng nhập; nếu sai hiển thị thông báo lỗi "Tên đăng nhập hoặc mật khẩu không chính xác".
+Khi đăng nhập thành công với vai trò Nhân viên, hệ thống chuyển hướng trực tiếp đến trang Dashboard công việc của nhân viên (không truy cập vào trang Admin toàn quyền).
+
+User Story 2: Xem lịch làm việc cá nhân trong ngày
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem danh sách toàn bộ các lịch hẹn được phân công cho mình trong ngày hôm nay
+Để làm gì: Nắm rõ số lượng khách, dịch vụ cần làm và chủ động chuẩn bị dụng cụ/thời gian đón tiếp khách
+Điều kiện chấp nhận (Acceptance Criteria):
+Màn hình mặc định sau khi đăng nhập hiển thị ngay danh sách lịch hẹn của ngày hiện tại (Hôm nay).
+Mỗi lịch hẹn hiển thị rõ: Giờ hẹn, Tên khách hàng, Số điện thoại liên hệ, Danh sách dịch vụ khách chọn và Trạng thái đơn đặt.
+Lịch hẹn được sắp xếp theo thứ tự mốc thời gian từ sáng đến tối.
+
+User Story 3: Xem chi tiết yêu cầu của một lịch hẹn
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Nhấp vào một lịch hẹn cụ thể để xem toàn bộ thông tin chi tiết
+Để làm gì: Hiểu rõ các ghi chú đặc biệt của khách hàng (ví dụ: dị ứng da đầu, yêu cầu làm kỹ...) và tổng thời lượng dự kiến
+Điều kiện chấp nhận (Acceptance Criteria):
+Khi bấm vào một đơn lịch hẹn, hệ thống mở giao diện chi tiết.
+Hiển thị thông tin mở rộng: Mã lịch hẹn, Tên dịch vụ, Thời lượng dự kiến (X phút), Giá tiền, Ghi chú riêng từ khách hàng và Lịch sử cập nhật trạng thái.
+Có các nút thao tác chuyển trạng thái lịch hẹn ngay tại giao diện chi tiết.
+
+User Story 4: Tiếp nhận và xác nhận lịch hẹn được phân công
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Chuyển trạng thái lịch hẹn từ Chờ duyệt sang Đã xác nhận
+Để làm gì: Báo cho hệ thống và khách hàng biết tôi đã tiếp nhận ca phục vụ này
+Điều kiện chấp nhận (Acceptance Criteria):
+Nhân viên có thể bấm nút "Xác nhận lịch" đối với các lịch hẹn đang ở trạng thái Chờ duyệt được gán cho mình.
+Hệ thống cập nhật ngay trạng thái lịch hẹn thành Đã xác nhận và ghi lại thời gian thực hiện thao tác.
+Khách hàng khi tra cứu sẽ thấy trạng thái chuyển sang Đã xác nhận.
+
+User Story 5: Cập nhật trạng thái bắt đầu phục vụ (Đang thực hiện)
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Chuyển trạng thái lịch hẹn sang Đang thực hiện khi khách hàng bắt đầu vào làm dịch vụ
+Để làm gì: Giúp cửa hàng quản lý chính xác tình trạng ghế/phòng làm việc thực tế theo thời gian thực
+Điều kiện chấp nhận (Acceptance Criteria):
+Nút "Bắt đầu làm" khả dụng khi đơn đang ở trạng thái Đã xác nhận.
+Khi bấm xác nhận, trạng thái lịch hẹn chuyển đổi thành Đang thực hiện.
+Khung giờ này được khóa hoàn toàn trên giao diện vận hành, thể hiện nhân viên đang bận phục vụ khách.
+
+User Story 6: Hoàn thành buổi dịch vụ
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Chuyển trạng thái lịch hẹn sang Đã hoàn thành sau khi hoàn tất dịch vụ cho khách
+Để làm gì: Ghi nhận ca làm việc đã hoàn thành, phục vụ cho việc thống kê doanh thu/sản lượng và giải phóng khung giờ làm việc
+Điều kiện chấp nhận (Acceptance Criteria):
+Nút "Hoàn thành" khả dụng khi lịch hẹn đang ở trạng thái Đang thực hiện hoặc Đã xác nhận.
+Khi bấm hoàn thành, trạng thái chuyển đổi ngay thành Đã hoàn thành và lưu mốc thời gian hoàn tất thực tế.
+Lịch hẹn được đưa vào danh sách lịch sử phục vụ trong ngày của nhân viên.
+
+User Story 7: Báo hủy hoặc từ chối lịch hẹn trong trường hợp đột xuất
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Hủy lịch hẹn được gán cho mình (kèm nhập lý do hủy)
+Để làm gì: Kịp thời báo cho quản lý và khách hàng khi xảy ra sự cố đột xuất (sức khỏe, sự cố kỹ thuật, khách không đến...)
+Điều kiện chấp nhận (Acceptance Criteria):
+Cho phép bấm nút "Hủy lịch" trên đơn lịch hẹn chưa hoàn thành.
+Bắt buộc nhập lý do hủy (ví dụ: Khách báo hủy qua điện thoại, Khách không đến quá 15 phút, Nhân viên bận đột xuất).
+Sau khi hủy, hệ thống đổi trạng thái đơn sang Đã hủy và thông báo/gửi cảnh báo lên trang Quản trị (Admin) để có hướng xử lý.
+
+User Story 8: Xem lịch làm việc theo dạng Lịch biểu (Calendar view)
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem lịch hẹn của mình dưới dạng lịch theo ngày / tuần (sử dụng giao diện như FullCalendar)
+Để làm gì: Dễ dàng hình dung tổng quan mật độ ca làm việc, các khoảng thời gian trống và các ca hẹn sắp diễn ra trong tuần
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện hiển thị dạng ô thời gian theo ngày hoặc theo tuần.
+Các lịch hẹn hiển thị dưới dạng các khối màu (block) kéo dài tương ứng với thời lượng của dịch vụ.
+Khi nhấp vào từng khối màu trên lịch, hiển thị nhanh popup tóm tắt thông tin khách hàng và dịch vụ.
+User Story 9: Đăng ký khoảng thời gian bận / Nghỉ cá nhân (Block time)
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Đăng ký xin nghỉ đột xuất hoặc khóa một khung giờ bận cá nhân ngay trên hệ thống
+Để làm gì: Ngăn hệ thống hoặc khách hàng tự động đặt lịch vào khung giờ mình không thể làm việc
+Điều kiện chấp nhận (Acceptance Criteria):
+Nhân viên chọn ngày và khoảng giờ muốn khóa (VD: 12:00 - 13:00 xin nghỉ trưa/bận việc riêng).
+Hệ thống kiểm tra: nếu khung giờ đó đã có khách đặt thì báo lỗi "Đã có lịch hẹn, vui lòng xử lý lịch hẹn trước".
+Nếu khung giờ còn trống, hệ thống đánh dấu khung giờ đó là Bận và không hiển thị cho khách hàng chọn khi đặt lịch online.
+
+User Story 10: Tìm kiếm và lọc lịch hẹn cá nhân
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Lọc danh sách lịch hẹn cá nhân theo ngày (Hôm nay, Mới nhất, Theo khoảng ngày) hoặc Trạng thái
+Để làm gì: Nhanh chóng tra cứu lại các lịch hẹn cũ hoặc tìm kiếm thông tin khách hàng đã phục vụ
+Điều kiện chấp nhận (Acceptance Criteria):
+Cung cấp bộ lọc theo: Ngày (Hôm nay, Ngày mai, Tuần này) và Trạng thái (Chờ duyệt, Đã xác nhận, Đang thực hiện, Đã hoàn thành, Đã hủy).
+Có ô tìm kiếm nhanh theo Tên khách hàng hoặc Số điện thoại.
+Kết quả lọc hiển thị lập tức danh sách các đơn trùng khớp.
+User Story 11: Xem lịch sử các dịch vụ đã phục vụ khách hàng
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem danh sách lịch sử tất cả các lịch hẹn mà tôi đã thực hiện xong cho khách hàng
+Để làm gì: Theo dõi khối lượng công việc đã làm trong tuần/tháng và làm căn cứ đối soát hiệu suất làm việc
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện có mục "Lịch sử phục vụ" hiển thị các đơn ở trạng thái Đã hoàn thành do chính nhân viên đó thực hiện.
+Cho phép lọc lịch sử theo khoảng thời gian (theo tuần, theo tháng).
+Hiển thị tổng số lượng ca đã làm và tổng thời lượng phục vụ trong kỳ được chọn.
+
+User Story 12: Xem điểm đánh giá và nhận xét từ khách hàng
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem điểm số đánh giá (số sao) và các bình luận/nhận xét mà khách hàng đã gửi cho dịch vụ do mình thực hiện
+Để làm gì: Biết được phản hồi thực tế của khách hàng về kỹ năng tay nghề và thái độ phục vụ để rút kinh nghiệm hoặc phát huy
+Điều kiện chấp nhận (Acceptance Criteria):
+Có mục "Đánh giá của tôi" hiển thị điểm trung bình (VD: 4.8 / 5.0 sao) và danh sách các bình luận từ khách hàng.
+Mỗi đánh giá hiển thị rõ: Số sao, Nội dung nhận xét, Tên dịch vụ và Ngày tháng đánh giá.
+Nhân viên có thể xem nhưng không có quyền chỉnh sửa hay xóa đánh giá của khách hàng.
+
+User Story 13: Cập nhật thông tin cá nhân và kỹ năng chuyên môn
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Chỉnh sửa thông tin giới thiệu cá nhân, ảnh đại diện, số điện thoại liên hệ và danh sách kỹ năng chuyên môn của mình
+Để làm gì: Giúp khách hàng nắm bắt đúng thông tin và chuyên môn khi tìm hiểu về thợ phục vụ trên trang web
+Điều kiện chấp nhận (Acceptance Criteria):
+Nhân viên có trang "Hồ sơ cá nhân" với quyền chỉnh sửa một số trường thông tin (Ảnh đại diện, Tiểu sử ngắn, Số điện thoại, Kỹ năng/Dịch vụ chuyên phụ trách).
+Các thay đổi sau khi bấm lưu sẽ được cập nhật ngay lập tức lên giao diện công khai cho khách hàng xem.
+Các thông tin quan trọng như Tài khoản đăng nhập hoặc Phân quyền chỉ có Quản trị viên (Admin) mới thay đổi được.
+
+User Story 14: Nhận thông báo thời gian thực khi có lịch hẹn mới được gán
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Nhận thông báo ngay lập tức trên hệ thống (hoặc qua chuông thông báo) khi có một lịch hẹn mới được phân công cho tôi
+Để làm gì: Kịp thời nắm bắt thông tin ca làm việc mới mà không cần phải liên tục tải lại trang
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện nhân viên hiển thị icon chuông thông báo có số lượng chưa đọc (badge count).
+Khi có đơn mới gán vào, hệ thống đẩy thông báo hiển thị tóm tắt: "Bạn có lịch hẹn mới lúc [Giờ] với khách hàng [Tên]".
+Bấm vào thông báo sẽ chuyển hướng trực tiếp đến chi tiết lịch hẹn đó.
+
+User Story 15: Xem ca làm việc và lịch phân công định kỳ từ quản lý
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem lịch phân công ca làm việc hằng tuần hoặc hằng tháng do Quản trị viên sắp xếp
+Để làm gì: Chủ động nắm bắt các ngày nghỉ, ngày làm ca sáng/chiều để sắp xếp thời gian cá nhân hợp lý
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện có mục "Lịch làm việc / Ca trực" hiển thị bảng phân công ca theo tuần/tháng.
+Hiển thị rõ các ca làm việc (VD: Ca sáng từ 08:00 - 12:00, Ca chiều từ 13:30 - 18:00) hoặc ngày nghỉ định kỳ (Day off).
+Nhân viên có thể xem lịch nhưng không có quyền tự thay đổi ca trực (nếu muốn đổi ca phải gửi yêu cầu cho Admin).
+
+User Story 16: Đổi mật khẩu tài khoản cá nhân
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Chủ động thay đổi mật khẩu đăng nhập cá nhân bất cứ lúc nào
+Để làm gì: Nâng cao tính bảo mật cho tài khoản cá nhân và tránh việc bị lộ thông tin đăng nhập ban đầu
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang cài đặt tài khoản có chức năng "Đổi mật khẩu" yêu cầu nhập: Mật khẩu hiện tại, Mật khẩu mới và Xác nhận mật khẩu mới.
+Hệ thống kiểm tra tính chính xác của mật khẩu hiện tại và đảm bảo mật khẩu mới đủ độ dài (tối thiểu 6 ký tự).
+Khi đổi thành công, hệ thống hiển thị thông báo "Đổi mật khẩu thành công" và yêu cầu đăng nhập lại nếu cần.
+
+User Story 17: Thêm ghi chú kỹ thuật sau khi làm xong dịch vụ
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Thêm ghi chú kỹ thuật (VD: công thức nhuộm, tỉ lệ pha thuốc, độ nhạy cảm của da khách...) vào đơn lịch hẹn đã hoàn thành
+Để làm gì: Lưu lại thông tin chi tiết cho các lần khách hàng quay lại phục vụ sau, giúp chăm sóc khách hàng nhất quán
+Điều kiện chấp nhận (Acceptance Criteria):
+Trong chi tiết đơn lịch hẹn ở trạng thái Đã hoàn thành, nhân viên có ô "Ghi chú kỹ thuật / Nội bộ".
+Cho phép nhân viên nhập văn bản và bấm "Lưu ghi chú".
+Ghi chú này chỉ hiển thị nội bộ cho Nhân viên và Admin xem, không hiển thị trên giao diện của Khách hàng.
+
+User Story 18: Xem báo cáo tổng hợp năng suất cá nhân trong tháng
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Xem bảng tổng hợp số ca đã làm, tổng thời lượng phục vụ và lượt đánh giá tốt trong tháng
+Để làm gì: Theo dõi hiệu suất công việc cá nhân và có số liệu rõ ràng để đối soát tính lương/hoa hồng cuối tháng
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện có mục "Báo cáo cá nhân" hiển thị các chỉ số: Total Bookings (Tổng ca), Completion Rate (Tỷ lệ hoàn thành), Average Rating (Điểm đánh giá trung bình).
+Cung cấp tùy chọn chọn Tháng/Năm để xem lại số liệu lịch sử.
+Dữ liệu được tính toán chính xác dựa trên các lịch hẹn có trạng thái Đã hoàn thành do nhân viên đó thực hiện.
+
+User Story 19: Xin đổi ca làm việc với nhân viên khác
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Gửi yêu cầu xin đổi ca làm việc hoặc nhờ nhân viên khác tiếp nhận ca hẹn
+Để làm gì: Xử lý linh hoạt khi phát sinh công việc cá nhân đột xuất mà vẫn đảm bảo có người phục vụ khách hàng
+Điều kiện chấp nhận (Acceptance Criteria):
+Nhân viên có thể chọn 1 lịch hẹn hoặc 1 ca làm việc và bấm "Gửi yêu cầu đổi ca/chuyển ca".
+Chọn đồng nghiệp muốn chuyển giao và nhập lý do.
+Yêu cầu chuyển ca sẽ gửi thông báo đến Admin hoặc đồng nghiệp đó để duyệt trước khi chính thức đổi thợ phục vụ trên lịch hẹn.
+
+User Story 20: Đăng xuất khỏi hệ thống
+Tôi là: Nhân viên tiệm tóc / spa
+Tôi muốn: Đăng xuất an toàn khỏi hệ thống khi kết thúc ca làm việc
+Để làm gì: Đảm bảo an toàn thông tin, không cho người khác truy cập và thao tác dữ liệu trên thiết bị dùng chung tại cửa hàng
+Điều kiện chấp nhận (Acceptance Criteria):
+Nút "Đăng xuất" luôn xuất hiện rõ ràng trên góc giao diện tài khoản.
+Khi bấm đăng xuất, hệ thống hủy phiên đăng nhập (session/token) và chuyển hướng người dùng về trang đăng nhập.
+Khi đã đăng xuất, việc nhấn nút Back trên trình duyệt sẽ không thể quay lại các trang quản lý của nhân viên.
+
+Actor: Quản trị viên (Admin / Chủ tiệm) — Phần 1/4
+User Story 1: Đăng nhập vào bảng điều khiển quản trị (Admin Dashboard)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Đăng nhập vào hệ thống quản trị bằng tài khoản cấp Admin
+Để làm gì: Truy cập vào toàn bộ các chức năng quản lý, cấu hình và giám sát vận hành của tiệm
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang đăng nhập dành cho quản trị viên xác thực tài khoản và phân quyền chính xác.
+Khi đăng nhập thành công, hệ thống chuyển hướng ngay vào trang Bảng điều khiển quản trị (Dashboard).
+Bảo mật cao: Khóa tài khoản tạm thời nếu nhập sai mật khẩu quá 5 lần liên tiếp.
+
+User Story 2: Xem tổng quan tình hình vận hành trên Bảng điều khiển (Dashboard)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem các chỉ số tổng quan trong ngày/tuần ngay tại trang Dashboard (Số lịch hẹn mới, Số lịch hẹn hôm nay, Số ca đã hoàn thành, Doanh thu dự kiến/thực tế)
+Để làm gì: Nắm bắt nhanh chóng hiệu quả hoạt động và tình hình kinh doanh của cửa hàng mà không cần vào từng mục chi tiết
+Điều kiện chấp nhận (Acceptance Criteria):
+Dashboard hiển thị các thẻ thống kê nhanh (Stat Cards): Lịch hẹn hôm nay, Đang chờ duyệt, Đã hoàn thành, Đã hủy.
+Hiển thị danh sách các lịch hẹn sắp diễn ra trong ngày dưới dạng danh sách rút gọn.
+Dữ liệu trên Dashboard tự động cập nhật hoặc có nút tải lại dữ liệu mới nhất.
+
+User Story 3: Quản lý danh mục Dịch vụ (Thêm, Sửa, Xóa - CRUD)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Thêm mới, chỉnh sửa thông tin hoặc xóa/ẩn các dịch vụ chăm sóc tóc và spa
+Để làm gì: Luôn cập nhật đúng bảng giá, thời lượng và danh mục dịch vụ thực tế mà cửa hàng đang cung cấp
+Điều kiện chấp nhận (Acceptance Criteria):
+Form thêm/sửa dịch vụ bao gồm các trường: Tên dịch vụ, Danh mục, Mô tả, Giá tiền (VNĐ), Thời lượng thực hiện (phút), Hình ảnh minh họa.
+Bắt buộc nhập đầy đủ Tên, Giá tiền và Thời lượng (> 0 phút).
+Hỗ trợ tính năng "Thao tác mềm" (Soft delete/Vô hiệu hóa) để ẩn dịch vụ tạm ngừng kinh doanh mà không làm mất lịch sử các lịch hẹn cũ.
+
+User Story 4: Quản lý thông tin Nhân viên / Thợ
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Tạo tài khoản mới, cập nhật thông tin cá nhân hoặc ngừng hoạt động tài khoản của nhân viên
+Để làm gì: Quản lý chính xác đội ngũ nhân sự và cấp quyền truy cập hệ thống phù hợp cho từng thợ
+Điều kiện chấp nhận (Acceptance Criteria):
+Cho phép Admin tạo tài khoản nhân viên mới kèm các thông tin: Họ tên, Số điện thoại, Email, Tên đăng nhập, Mật khẩu khởi tạo, Kỹ năng/Chuyên môn.
+Admin có quyền kích hoạt (Activate) hoặc khóa (Block/Deactivate) tài khoản của bất kỳ nhân viên nào.
+Danh sách nhân viên hiển thị trạng thái hoạt động rõ ràng (Đang làm việc, Tạm nghỉ).
+
+User Story 5: Sắp xếp và phân công Ca làm việc cho nhân viên
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Thiết lập lịch trực/ca làm việc hằng tuần cho từng nhân viên trong tiệm
+Để làm gì: Đảm bảo cửa hàng luôn có đủ thợ phục vụ theo các khung giờ mở cửa và làm cơ sở để hệ thống nhận lịch hẹn online
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện dạng bảng lịch tuần cho phép gán ca làm việc (Ca sáng, Ca chiều, Ca gãy) hoặc ngày nghỉ cho từng nhân viên.
+Hệ thống căn cứ vào ca làm việc được gán để mở khung giờ cho phép khách hàng đặt thợ đó trên website public.
+Cảnh báo nếu gán ca làm việc trùng lắp hoặc quá giờ quy định trong ngày cho một nhân viên.
+
+User Story 6: Quản lý danh sách lịch hẹn toàn hệ thống
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem và quản lý toàn bộ danh sách lịch hẹn của tất cả khách hàng và nhân viên
+Để làm gì: Theo dõi sát sao tình hình đặt lịch, tránh bỏ sót đơn hẹn và điều phối vận hành tiệm trôi chảy
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang quản lý hiển thị danh sách tất cả các lịch hẹn kèm bộ lọc đa dạng: Theo ngày/khoảng ngày, Theo trạng thái (Chờ duyệt, Đã xác nhận, Đang thực hiện, Đã hoàn thành, Đã hủy), Theo nhân viên phục vụ.
+Hiển thị đầy đủ thông tin tóm tắt: Mã lịch hẹn, Tên & SĐT khách, Dịch vụ, Thợ phục vụ, Ngày giờ hẹn và Trạng thái.
+Cung cấp tính năng tìm kiếm nhanh theo tên khách hàng, số điện thoại hoặc mã lịch hẹn.
+
+User Story 7: Duyệt / Tiếp nhận hoặc Hủy lịch hẹn của khách hàng
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Phê duyệt (Xác nhận) hoặc Hủy các lịch hẹn do khách hàng đăng ký từ trang web
+Để làm gì: Kiểm soát chất lượng các đơn đặt, chủ động gọi điện xác nhận lại với khách trước khi chính thức chốt lịch
+Điều kiện chấp nhận (Acceptance Criteria):
+Admin có nút "Duyệt" (Xác nhận) và "Hủy" trên từng đơn hẹn ở trạng thái Chờ duyệt.
+Khi bấm "Duyệt", trạng thái chuyển sang Đã xác nhận và hệ thống cập nhật lịch trực của thợ tương ứng.
+Khi bấm "Hủy", hệ thống yêu cầu nhập lý do hủy (VD: Khách không nghe máy xác nhận, Tiệm bận đột xuất) và đổi trạng thái đơn thành Đã hủy.
+
+User Story 8: Phân công hoặc Đổi thợ phục vụ cho lịch hẹn
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Gán thợ phục vụ cho các lịch hẹn khách chọn "Tự động sắp xếp" hoặc đổi thợ khác cho khách khi thợ cũ bận đột xuất
+Để làm gì: Đảm bảo mọi lịch hẹn đều có nhân viên đảm nhận và linh hoạt điều phối nhân sự tại cửa hàng
+Điều kiện chấp nhận (Acceptance Criteria):
+Trong màn hình chi tiết lịch hẹn, Admin có thể chọn/thay đổi tên nhân viên phục vụ từ danh sách thợ đang rảnh trong khung giờ đó.
+Hệ thống cảnh báo nếu Admin cố tình gán một thợ đang có lịch hẹn bị trùng giờ.
+Sau khi thay đổi thợ thành công, hệ thống gửi thông báo/cập nhật danh sách công việc trên tài khoản của nhân viên mới.
+
+User Story 9: Tạo lịch hẹn trực tiếp tại cửa hàng (Walk-in / Đặt qua điện thoại)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Nhập trực tiếp thông tin lịch hẹn vào hệ thống khi khách gọi điện hoặc đến trực tiếp tiệm (Walk-in)
+Để làm gì: Quản lý tập trung toàn bộ khách hàng trên cùng một hệ thống, tránh trường hợp thợ đang làm khách tại tiệm mà hệ thống online vẫn nhận thêm khách
+Điều kiện chấp nhận (Acceptance Criteria):
+Admin có biểu mẫu "Tạo lịch hẹn mới" ngay trên trang quản trị.
+Nhập các thông tin: Tên khách, SĐT, Chọn dịch vụ, Chọn thợ, Chọn ngày & khung giờ.
+Hệ thống kiểm tra trùng lịch y hệt quy trình đặt online; nếu hợp lệ, tạo đơn thành công và tự động chuyển trạng thái sang Đã xác nhận hoặc Đang thực hiện.
+
+User Story 10: Theo dõi lịch hẹn trực quan dưới dạng Calendar (Lịch biểu)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem toàn bộ lịch hẹn của tiệm dưới dạng Bảng lịch biểu tương tác (tích hợp FullCalendar.js) theo Ngày/Tuần
+Để làm gì: Có cái nhìn toàn cảnh về khoảng thời gian cao điểm, các khoảng trống trong ngày và dễ dàng kéo-thả để thay đổi giờ hẹn
+Điều kiện chấp nhận (Acceptance Criteria):
+Giao diện lịch hiển thị các cột tương ứng với từng Nhân viên hoặc từng Khung giờ trong ngày/tuần.
+Mỗi lịch hẹn là một khối màu thể hiện rõ trạng thái (Xanh: Đã xác nhận, Vàng: Chờ duyệt, Xám: Hoàn thành).
+Bấm vào khối lịch hẹn sẽ mở ra popup xem nhanh thông tin và cho phép thực hiện các thao tác duyệt/sửa/hủy trực tiếp.
+
+User Story 11: Quản lý danh mục loại dịch vụ (Categories)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Thêm, sửa, xóa các danh mục nhóm dịch vụ (VD: Chăm sóc tóc, Gội đầu dưỡng sinh, Uốn/Nhuộm, Combo Spa)
+Để làm gì: Phân loại các dịch vụ rõ ràng, giúp khách hàng dễ dàng tìm kiếm và hệ thống quản lý dữ liệu ngăn nắp hơn
+Điều kiện chấp nhận (Acceptance Criteria):
+Cho phép tạo mới danh mục với các trường: Tên danh mục, Mô tả, Thứ tự hiển thị.
+Khi sửa hoặc xóa danh mục, hệ thống kiểm tra các dịch vụ thuộc danh mục đó để cảnh báo hoặc di chuyển sang danh mục mặc định.
+Danh mục active sẽ lập tức xuất hiện ở bộ lọc phía trang Khách hàng (Client).
+
+User Story 12: Cấu hình khung giờ hoạt động và quy tắc đặt lịch
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Cài đặt giờ mở cửa/đóng cửa hằng ngày, thời gian của từng slot lịch (VD: 30 phút/slot) và thời gian đặt trước tối thiểu
+Để làm gì: Hệ thống tự động mở/khóa các khung giờ phù hợp chính xác với lịch vận hành thực tế của tiệm
+Điều kiện chấp nhận (Acceptance Criteria):
+Cung cấp giao diện cài đặt thời gian vận hành theo từng ngày trong tuần (VD: Thứ 2 - Thứ 6: 08:00 - 20:00, Chủ nhật: 08:00 - 18:00).
+Cho phép thiết lập các ngày nghỉ lễ/nghỉ đột xuất của tiệm để khóa toàn bộ lịch đặt online trong các ngày đó.
+Cài đặt thời gian cho phép khách hủy lịch (VD: Cho phép hủy trước 2 tiếng).
+
+User Story 13: Xem thống kê báo cáo số lượng lịch hẹn và doanh thu cơ bản
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem báo cáo thống kê đếm số lượng lịch hẹn (theo ngày/tuần/tháng) và biểu đồ tăng trưởng lịch đặt
+Để làm gì: Đánh giá hiệu quả kinh doanh, nhận biết khung giờ/ngày cao điểm để đưa ra chiến lược nhân sự và khuyến mãi phù hợp
+Điều kiện chấp nhận (Acceptance Criteria):
+Bảng báo cáo hiển thị số liệu tổng hợp: Tổng số lịch hẹn, Tỷ lệ hoàn thành, Tỷ lệ hủy, Doanh thu tạm tính.
+Hiển thị biểu đồ trực quan (dạng cột hoặc đường) so sánh số lượng lịch hẹn theo các khoảng thời gian được chọn.
+Cho phép xuất dữ liệu thống kê ra file Excel/CSV cơ bản để lưu trữ.
+
+User Story 14: Quản lý đánh giá và phản hồi của khách hàng
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem tất cả các đánh giá (số sao, nhận xét) từ khách hàng và ẩn các bình luận không phù hợp
+Để làm gì: Theo dõi chất lượng dịch vụ của từng thợ và bảo vệ hình ảnh thương hiệu tiệm tóc/spa trên trang web
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang quản lý đánh giá hiển thị đầy đủ: Tên khách hàng, Thợ được đánh giá, Dịch vụ, Số sao, Nội dung nhận xét và Ngày gửi.
+Admin có quyền bật/tắt trạng thái hiển thị (Ẩn/Hiện) đối với các bình luận vi phạm quy chuẩn hoặc chứa ngôn từ không phù hợp.
+Tính năng lọc đánh giá theo số sao (1 sao đến 5 sao) hoặc lọc theo tên nhân viên.
+
+User Story 15: Tra cứu lịch sử thay đổi và nhật ký lịch hẹn (Audit Log)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem lại lịch sử cập nhật của từng đơn lịch hẹn (Ai đã duyệt, ai chuyển trạng thái, ai đổi thợ, vào thời gian nào)
+Để làm gì: Rõ ràng minh bạch trong vận hành nội bộ và dễ dàng đối soát khi xảy ra khiếu nại hoặc nhầm lẫn giữa các nhân viên
+Điều kiện chấp nhận (Acceptance Criteria):
+Trong chi tiết đơn lịch hẹn có mục "Lịch sử thao tác" (Audit Trail).
+Ghi nhận tự động các sự kiện: Tạo mới đơn, Duyệt đơn, Đổi giờ/thợ, Chuyển sang đang thực hiện, Hoàn thành, Hủy đơn.
+Mỗi dòng lịch sử thể hiện rõ: Tên người thực hiện (Khách/Nhân viên A/Admin), Hành vi và Mốc thời gian (Timestamp).
+
+User Story 16: Quản lý cơ sở dữ liệu khách hàng (Customer Management)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem danh sách, thông tin liên hệ và lịch sử đặt lịch của từng khách hàng
+Để làm gì: Nhận diện các khách hàng thân thiết (VIP) hoặc phát hiện các tài khoản/số điện thoại hay đặt lịch ảo để có biện pháp xử lý
+Điều kiện chấp nhận (Acceptance Criteria):
+Danh sách khách hàng hiển thị: Họ tên, Số điện thoại, Email, Tổng số lần đặt lịch, Số lần hủy/bỏ lịch (No-show).
+Bấm vào một khách hàng sẽ xem được toàn bộ lịch sử các buổi hẹn cũ và tổng chi tiêu ước tính.
+Cung cấp tính năng đánh dấu/khóa (Blacklist) đối với các số điện thoại thường xuyên ảo hoặc không đến mà không báo trước.
+
+User Story 17: Xem báo cáo hiệu suất làm việc của từng nhân viên
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Xem báo cáo thống kê số lượng ca hoàn thành và điểm đánh giá trung bình của từng thợ/nhân viên
+Để làm gì: Đánh giá năng lực nhân sự, làm căn cứ tính hoa hồng/thưởng hằng tháng và có kế hoạch đào tạo bổ sung
+Điều kiện chấp nhận (Acceptance Criteria):
+Báo cáo hiển thị dạng bảng so sánh các nhân viên: Tên thợ, Số ca đã phục vụ, Thời lượng phục vụ tổng cộng, Số sao đánh giá trung bình.
+Hỗ trợ lọc báo cáo theo tuần, tháng hoặc tùy chọn khoảng ngày cụ thể.
+Cho phép xuất báo cáo năng suất nhân viên ra file Excel.
+
+User Story 18: Tùy chỉnh thông tin cửa hàng và giao diện công khai
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Cập nhật thông tin tiệm (Tên tiệm, Địa chỉ, Hotline, Fanpage, Logo, Banner quảng cáo)
+Để làm gì: Đồng bộ thông tin thương hiệu hiển thị trên giao diện cho khách hàng xem và liên hệ
+Điều kiện chấp nhận (Acceptance Criteria):
+Trang "Cài đặt tiệm" cho phép thay đổi: Tên cửa hàng, Địa chỉ, Số điện thoại hotline, Email liên hệ, Link bản đồ (Google Maps), Logo & Banner.
+Các thông tin sau khi bấm "Lưu thay đổi" sẽ cập nhật ngay lập tức ở Header, Footer và trang Liên hệ phía Khách hàng.
+Kiểm tra và định dạng lại kích thước ảnh upload để tránh làm chậm tốc độ tải trang.
+
+User Story 19: Xử lý và giải quyết xung đột lịch hẹn thủ công (Manual Conflict Resolution)
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Nhận cảnh báo trực quan khi có 2 đơn bị va chạm thời gian (do thao tác trùng hoặc sự cố) và có công cụ can thiệp điều chỉnh nhanh
+Để làm gì: Đảm bảo giải quyết triệt để các trường hợp phát sinh ngoài thực tế, giữ cho lịch vận hành luôn khớp xác 100%
+Điều kiện chấp nhận (Acceptance Criteria):
+Hệ thống hiển thị biểu tượng cảnh báo màu đỏ đối với các đơn hẹn có dấu hiệu bị chèn khung giờ hoặc trùng nhân viên.
+Admin có các lựa chọn xử lý nhanh từ pop-up cảnh báo: Đổi thợ rảnh khác, Dời khung giờ sang slot kế tiếp, hoặc Hủy đơn và báo khách.
+Sau khi giải quyết xong, biểu tượng cảnh báo tự động biến mất và lịch hiển thị lại ở trạng thái an toàn.
+
+User Story 20: Quản lý phân quyền và tạo tài khoản Quản trị viên phụ
+Tôi là: Quản trị viên / Chủ tiệm
+Tôi muốn: Tạo thêm tài khoản Admin phụ (Quản lý chi nhánh / Lễ tân) và phân quyền thao tác phù hợp
+Để làm gì: Phân chia công việc quản lý cho nhân viên lễ tân/quản lý mà không phải chia sẻ tài khoản Admin tối cao (Super Admin)
+Điều kiện chấp nhận (Acceptance Criteria):
+Cho phép tạo tài khoản quản trị mới và chọn vai trò/quyền hạn (VD: Chủ tiệm - Full quyền, Lễ tân - Chỉ duyệt lịch & tạo lịch walk-in).
+Tài khoản được phân quyền hạn chế sẽ không thể xem báo cáo doanh thu tối mật hoặc xóa dữ liệu hệ thống.
+Super Admin có quyền thu hồi hoặc đổi vai trò của các tài khoản quản trị phụ bất cứ lúc nào.
+

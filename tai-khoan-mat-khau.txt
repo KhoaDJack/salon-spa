@@ -1,0 +1,68 @@
+DANH SÁCH TÀI KHOẢN & MẬT KHẨU (SALON & SPA)
+=============================================
+
+1. TÀI KHOẢN QUẢN TRỊ & LỄ TÂN (ADMIN / RECEPTIONIST)
+- Username : admin
+- Mật khẩu : 123
+- SĐT      : 0988888888
+- Họ tên   : Quản Trị Viên (Toàn quyền)
+
+- Username : letan
+- Mật khẩu : 123
+- SĐT      : 0909999888
+- Họ tên   : Linh Nguyễn - Lễ Tân (Dùng để test chặn 403 khi vào Settings / Analytics / Users)
+
+---------------------------------------------
+
+2. TÀI KHOẢN NHÂN VIÊN / THỢ (STAFF - CỔNG THỢ /staff/)
+- Username : staff
+- Mật khẩu : 123
+- SĐT      : 0901234567
+- Họ tên   : Minh Nguyễn (Đã liên kết Thợ #1)
+
+- Username : lan
+- Mật khẩu : 123
+- SĐT      : 0901234568
+- Họ tên   : Lan Trần (Đã liên kết Thợ #2)
+
+- Username : hoang
+- Mật khẩu : 123
+- SĐT      : 0901234569
+- Họ tên   : Hoàng Phạm (Đã liên kết Thợ #3)
+
+- Username : thao
+- Mật khẩu : 123
+- SĐT      : 0901234570
+- Họ tên   : Thảo Nguyễn (Đã liên kết Thợ #4)
+
+- Username : khoa5
+- Mật khẩu : 123
+- Họ tên   : Khoa K10 máy tính Trần Trọng (Đã liên kết Thợ #5)
+
+- Username : KhoaDJ2001
+- Mật khẩu : 123456
+- SĐT      : 0918964811
+- Họ tên   : Trần Trọng Khoa (Chưa liên kết hồ sơ thợ - dùng để test cảnh báo Thợ chưa liên kết)
+
+---------------------------------------------
+
+3. TÀI KHOẢN KHÁCH HÀNG (CUSTOMER)
+- Username : KhoaPC
+- Mật khẩu : 123456
+- SĐT      : 0918964812
+- Họ tên   : Khoa K10 máy tính Trần Trọng
+
+- Username : KhoaDJ2003
+- Mật khẩu : 123456
+- SĐT      : 0918964814
+- Họ tên   : Nguyễn Văn An
+
+- Username : KhoaDJ2004
+- Mật khẩu : 123456
+- SĐT      : 0918964817
+- Họ tên   : Nguyễn Ví An
+
+- Username : KhoaDJ2002
+- Mật khẩu : (Mật khẩu riêng tự đặt)
+- SĐT      : 0918964813
+- Họ tên   : Trần Trọng Khoa.

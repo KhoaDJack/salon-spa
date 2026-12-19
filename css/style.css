@@ -1,0 +1,910 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+/* =========================================
+   BẢNG MÀU THƯƠNG HIỆU LUNA BEAUTY & SPA
+   (Đồng bộ tone Kem Ấm • Vàng Đồng • Nâu Espresso theo Banner & Logo)
+========================================= */
+
+:root {
+    --luna-bg: #FAF3EB;
+    --luna-bg-alt: #F3E6D8;
+    --luna-surface: #FFFBF6;
+    --luna-surface-soft: #F8EFE5;
+    --luna-blush: #F7E4DC;
+
+    --luna-espresso: #2D1B12;
+    --luna-espresso-mid: #3E261A;
+    --luna-heading: #3A2317;
+    --luna-text: #4B382D;
+    --luna-muted: #7C685B;
+
+    --luna-gold: #B07D38;
+    --luna-gold-dark: #8E6124;
+    --luna-gold-light: #E4C07A;
+    --luna-gold-soft: #F7ECDC;
+    --luna-border: rgba(176, 125, 56, 0.22);
+    --luna-shadow-sm: 0 6px 20px rgba(58, 35, 23, 0.06);
+    --luna-shadow-md: 0 14px 34px rgba(58, 35, 23, 0.1);
+
+    /* Ghi đè biến màu chính của Bootstrap 5 cho trang khách */
+    --bs-primary: #B07D38;
+    --bs-primary-rgb: 176, 125, 56;
+    --bs-primary-bg-subtle: #F7ECDC;
+    --bs-primary-border-subtle: #E5CBA2;
+    --bs-primary-text-emphasis: #6E4917;
+    --bs-link-color: #9A6B2B;
+    --bs-link-hover-color: #774F1B;
+    --bs-body-bg: #FAF3EB;
+    --bs-body-color: #4B382D;
+    --bs-secondary-color: #7C685B;
+    --bs-border-color: rgba(176, 125, 56, 0.22);
+}
+
+/* =========================================
+   CÀI ĐẶT CHUNG & TYPOGRAPHY
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    line-height: 1.65;
+    color: var(--luna-text);
+    background-color: var(--luna-bg);
+}
+
+h1, h2, .hero-title, .brand-name-text, .footer-brand-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--luna-heading);
+}
+
+h3, h4, h5, h6 {
+    color: var(--luna-heading);
+}
+
+.text-muted {
+    color: var(--luna-muted) !important;
+}
+
+.text-primary {
+    color: var(--luna-gold) !important;
+}
+
+.bg-light {
+    background-color: var(--luna-bg-alt) !important;
+}
+
+.bg-white {
+    background-color: var(--luna-surface) !important;
+}
+
+.bg-primary {
+    background-color: var(--luna-gold) !important;
+}
+
+.bg-primary-subtle {
+    background-color: var(--luna-gold-soft) !important;
+}
+
+.border-primary-subtle {
+    border-color: rgba(176, 125, 56, 0.32) !important;
+}
+
+.card {
+    background-color: var(--luna-surface);
+    border-color: var(--luna-border);
+}
+
+.form-control,
+.form-select {
+    background-color: #FFFFFF;
+    border-color: rgba(176, 125, 56, 0.28);
+    color: var(--luna-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--luna-gold);
+    box-shadow: 0 0 0 0.22rem rgba(176, 125, 56, 0.18);
+}
+
+.luna-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--luna-gold);
+}
+
+/* =========================================
+   BUTTONS (ĐỒNG BỘ VÀNG ĐỒNG & ESPRESSO)
+========================================= */
+
+.btn {
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #BE8B44 0%, #9E6D2B 100%);
+    border-color: #9E6D2B;
+    color: #FFFBF6;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, #A97732 0%, #865A1E 100%);
+    border-color: #865A1E;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(158, 109, 43, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--luna-gold-dark);
+    border-color: var(--luna-gold);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--luna-gold);
+    border-color: var(--luna-gold);
+    color: #FFFBF6;
+}
+
+.btn-outline-dark {
+    color: var(--luna-espresso);
+    border-color: rgba(45, 27, 18, 0.45);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--luna-espresso);
+    border-color: var(--luna-espresso);
+    color: #FAF3EB;
+}
+
+.btn-outline-gold {
+    color: var(--luna-gold-light);
+    border: 1px solid rgba(228, 192, 122, 0.55);
+    background-color: rgba(228, 192, 122, 0.08);
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus,
+.btn-outline-gold.show {
+    background-color: var(--luna-gold);
+    border-color: var(--luna-gold);
+    color: #FFFBF6;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.luna-navbar,
+.navbar.bg-dark {
+    background: linear-gradient(90deg, #2A1910 0%, #3A2317 55%, #2A1910 100%) !important;
+    border-bottom: 1px solid rgba(228, 192, 122, 0.25);
+    box-shadow: 0 4px 18px rgba(32, 18, 10, 0.16);
+    padding: 0.65rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.35rem;
+    color: #FFF8EE !important;
+    letter-spacing: 0.3px;
+}
+
+.brand-name-text {
+    color: #FFF8EE;
+}
+
+.navbar-logo {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+    object-fit: cover;
+    border: 1.5px solid rgba(228, 192, 122, 0.65);
+    background-color: #1F120B;
+}
+
+.navbar .nav-link {
+    margin-left: 6px;
+    padding: 0.45rem 0.75rem !important;
+    color: rgba(250, 243, 235, 0.86) !important;
+    font-weight: 500;
+    font-size: 0.94rem;
+    border-radius: 8px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--luna-gold-light) !important;
+    background-color: rgba(228, 192, 122, 0.08);
+}
+
+.navbar .nav-link.active {
+    color: var(--luna-gold-light) !important;
+    font-weight: 600;
+    background-color: rgba(228, 192, 122, 0.14);
+}
+
+.luna-dropdown {
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-radius: 12px;
+    padding: 0.4rem;
+}
+
+.luna-dropdown .dropdown-item {
+    border-radius: 8px;
+    color: var(--luna-text);
+    padding: 0.45rem 0.85rem;
+}
+
+.luna-dropdown .dropdown-item:hover {
+    background-color: var(--luna-gold-soft);
+    color: var(--luna-heading);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero-section {
+    padding: 42px 0 48px;
+    background: radial-gradient(circle at top center, #FFF9F3 0%, #F7EAE0 55%, #F2E2D4 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--luna-border);
+}
+
+.hero-section h1,
+.hero-title {
+    line-height: 1.22;
+    letter-spacing: -0.3px;
+    color: var(--luna-heading);
+}
+
+.hero-badge-pill {
+    background-color: var(--luna-surface);
+    border: 1px solid rgba(176, 125, 56, 0.3);
+    box-shadow: 0 4px 14px rgba(58, 35, 23, 0.06);
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--luna-shadow-md);
+}
+
+.hero-banner-wrapper {
+    width: 100%;
+    padding: 16px 20px 0;
+}
+
+.hero-banner-inner {
+    max-width: 1320px;
+    width: 100%;
+    position: relative;
+    display: block;
+    text-decoration: none;
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(58, 35, 23, 0.16);
+    border: 2px solid rgba(228, 192, 122, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-banner-inner:hover .hero-banner-img {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 52px rgba(58, 35, 23, 0.22);
+}
+
+.current-time-bar {
+    padding: 10px 18px;
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-left: 4px solid var(--luna-gold);
+    border-radius: 12px;
+    box-shadow: var(--luna-shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.92rem;
+}
+
+/* =========================================
+   SECTION CHUNG & KHOẢNG CÁCH (GỌN & CÂN ĐỐI)
+========================================= */
+
+.section-padding {
+    padding: 58px 0;
+}
+
+.section-header {
+    margin-bottom: 34px;
+    padding-top: 0;
+}
+
+/* =========================================
+   GIỚI THIỆU (TRANG CHỦ & TRANG ABOUT)
+========================================= */
+
+.about-box {
+    background: linear-gradient(145deg, #FFFBF6 0%, #F7EAE0 100%);
+    padding: 36px 28px;
+    border-radius: 20px;
+    border: 1px solid var(--luna-border);
+    box-shadow: var(--luna-shadow-sm);
+}
+
+.about-box p {
+    margin-bottom: 0;
+    color: var(--luna-muted);
+}
+
+.about-visual-frame {
+    position: relative;
+    padding: 10px;
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-radius: 22px;
+    box-shadow: var(--luna-shadow-md);
+}
+
+.about-visual-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: var(--luna-gold-soft);
+    border: 1px solid rgba(176, 125, 56, 0.28);
+    border-radius: 50rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--luna-heading);
+}
+
+.about-pill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--luna-heading);
+}
+
+.luna-stat-card {
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-radius: 18px;
+    padding: 26px 18px;
+    box-shadow: var(--luna-shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.luna-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--luna-shadow-md);
+}
+
+.luna-stat-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: var(--luna-gold-soft);
+    color: var(--luna-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.about-feature-card {
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border) !important;
+    border-radius: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--luna-shadow-md) !important;
+}
+
+.process-step-card {
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border);
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: var(--luna-shadow-sm);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.process-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--luna-gold);
+}
+
+.process-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #BE8B44 0%, #9E6D2B 100%);
+    color: #FFFBF6;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   DỊCH VỤ
+========================================= */
+
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border) !important;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--luna-shadow-md) !important;
+}
+
+.service-card-image {
+    display: block;
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--luna-gold-soft);
+    color: var(--luna-gold-dark);
+    border: 1px solid rgba(176, 125, 56, 0.22);
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.service-info {
+    border-top: 1px solid var(--luna-border);
+    padding-top: 14px;
+}
+
+/* =========================================
+   NHÂN VIÊN
+========================================= */
+
+.staff-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--luna-surface);
+    border: 1px solid var(--luna-border) !important;
+}
+
+.staff-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--luna-shadow-md) !important;
+}
+
+.staff-avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #BE8B44, #8E6124);
+    color: #FFFBF6;
+    font-size: 30px;
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(158, 109, 43, 0.25);
+}
+
+.staff-avatar-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--luna-gold-light);
+    box-shadow: 0 6px 16px rgba(58, 35, 23, 0.14);
+}
+
+/* =========================================
+   ĐẶT LỊCH (BOOKING CALL-TO-ACTION)
+========================================= */
+
+.booking-box {
+    background: linear-gradient(160deg, #FFFBF6 0%, #F8ECE0 100%);
+    padding: 46px 36px;
+    border-radius: 22px;
+    border: 1px solid var(--luna-border);
+    box-shadow: var(--luna-shadow-sm);
+}
+
+.business-hours {
+    padding: 24px 22px;
+    background-color: rgba(255, 251, 246, 0.85);
+    border: 1px solid var(--luna-border);
+    border-radius: 14px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.business-hours h5 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.booking-cta-btn {
+    padding: 13px 40px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(158, 109, 43, 0.28);
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+#booking {
+    padding: 58px 0 68px;
+}
+
+.booking-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(158, 109, 43, 0.36);
+}
+
+/* =========================================
+   FOOTER CHÂN TRANG (PHONG CÁCH SPA SANG TRỌNG)
+========================================= */
+
+.footer,
+.luna-footer {
+    background: linear-gradient(180deg, #352016 0%, #24150E 100%) !important;
+    color: #EFE5DC !important;
+    padding: 56px 0 28px !important;
+    border-top: 3px solid var(--luna-gold);
+}
+
+.footer-brand-logo {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border: 2px solid var(--luna-gold-light);
+    background-color: #1D1009;
+    flex-shrink: 0;
+}
+
+.footer-brand-title {
+    color: #FFF7EC !important;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.footer-slogan {
+    color: rgba(243, 230, 216, 0.78) !important;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.footer-mini-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    color: var(--luna-gold-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.footer-address {
+    color: rgba(247, 238, 229, 0.88) !important;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.text-gold {
+    color: var(--luna-gold-light) !important;
+}
+
+.footer-hotline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #FFFBF6;
+    color: var(--luna-espresso) !important;
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 10px 22px;
+    border-radius: 50rem;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-hotline-pill i {
+    color: var(--luna-gold-dark);
+    font-size: 1rem;
+}
+
+.footer-hotline-pill:hover {
+    background-color: var(--luna-gold-light);
+    color: #1F120A !important;
+    transform: translateY(-2px);
+}
+
+.footer-heading {
+    color: var(--luna-gold-light) !important;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.footer-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-link-list li {
+    margin-bottom: 9px;
+}
+
+.footer-link-list a {
+    color: rgba(243, 232, 221, 0.85);
+    text-decoration: none;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link-list a::before {
+    content: "•";
+    color: var(--luna-gold-light);
+    font-weight: 700;
+}
+
+.footer-link-list a:hover {
+    color: #FFFFFF;
+    transform: translateX(4px);
+}
+
+.footer-hours-card {
+    background-color: rgba(255, 248, 238, 0.06);
+    border: 1px solid rgba(228, 192, 122, 0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: rgba(247, 238, 229, 0.9);
+}
+
+.footer-email-link {
+    color: rgba(247, 238, 229, 0.85);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.footer-email-link:hover {
+    color: var(--luna-gold-light);
+}
+
+.footer-social-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--luna-gold-light);
+}
+
+.footer-social-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.footer-social-circle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.08);
+}
+
+.footer-social-circle.social-fb {
+    background-color: #1877F2;
+}
+
+.footer-social-circle.social-zalo {
+    background-color: #0068FF;
+}
+
+.footer-social-circle .zalo-mark {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+.footer-social-circle.social-maps {
+    background-color: #D9534F;
+}
+
+.footer-divider,
+.footer hr {
+    border-color: rgba(228, 192, 122, 0.22) !important;
+    margin: 34px 0 20px !important;
+}
+
+.footer-bottom-bar p {
+    color: rgba(243, 230, 216, 0.72) !important;
+}
+
+/* =========================================
+   PAGE HEADER (TRANG CON)
+========================================= */
+
+.page-header {
+    padding: 46px 0;
+    background: linear-gradient(180deg, #F6E9DC 0%, #FAF3EB 100%) !important;
+    border-bottom: 1px solid var(--luna-border) !important;
+}
+
+/* =========================================
+   BOOKING FORM & LOGIN / REGISTER
+========================================= */
+
+.booking-form-box {
+    background-color: var(--luna-surface);
+    padding: 36px;
+    border-radius: 18px;
+    border: 1px solid var(--luna-border);
+    box-shadow: var(--luna-shadow-sm);
+}
+
+.booking-form-box .form-control,
+.booking-form-box .form-select {
+    padding: 11px 14px;
+    border-radius: 10px;
+}
+
+.login-page {
+    background-color: var(--luna-bg);
+}
+
+.login-section {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    align-items: center;
+    padding: 48px 0;
+}
+
+.login-box {
+    background-color: var(--luna-surface);
+    padding: 38px;
+    border-radius: 18px;
+    border: 1px solid var(--luna-border);
+    box-shadow: var(--luna-shadow-md);
+}
+
+.login-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--luna-gold-soft);
+    color: var(--luna-gold-dark);
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 30px 0 36px;
+    }
+
+    .hero-section h1,
+    .hero-title {
+        font-size: 1.95rem;
+    }
+
+    .section-padding {
+        padding: 42px 0;
+    }
+
+    .section-header {
+        margin-bottom: 26px;
+    }
+
+    .booking-box {
+        padding: 32px 22px;
+    }
+
+    #booking {
+        padding: 42px 0 48px;
+    }
+
+    .current-time-bar {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+
+    .hero-banner-wrapper {
+        padding: 12px 10px 0;
+    }
+
+    .hero-banner-img {
+        border-radius: 14px;
+    }
+
+    .business-hours .col-md-4 {
+        margin-bottom: 18px;
+    }
+
+    .business-hours .col-md-4:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .booking-form-box {
+        padding: 24px 18px;
+    }
+
+    .login-box {
+        padding: 24px 18px;
+    }
+
+    .page-header {
+        padding: 34px 0;
+    }
+}

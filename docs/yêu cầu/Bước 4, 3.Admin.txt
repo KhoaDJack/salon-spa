@@ -1,0 +1,467 @@
+(@startuml
+title User Flow 1: Đăng nhập quản trị (Admin)
+
+start
+:Admin truy cập trang Đăng nhập Quản trị (/admin/login);
+:Admin nhập Tên đăng nhập / Email và Mật khẩu;
+:Admin bấm nút "Đăng nhập";
+:Hệ thống xác thực tài khoản và kiểm tra phân quyền Admin;
+
+if (Thông tin hợp lệ & Quyền Admin?) then (Thành công)
+  :Lưu phiên làm việc (Session/Token Quản trị);
+  :Hệ thống chuyển hướng trực tiếp vào Admin Dashboard;
+else (Sai thông tin hoặc Không đủ quyền)
+  :Hệ thống tăng đếm số lần nhập sai;
+  if (Nhập sai >= 5 lần liên tiếp?) then (Khóa tạm thời)
+    :Hệ thống khóa tài khoản 15 phút và hiển thị cảnh báo bảo mật;
+  else (Chưa vượt giới hạn)
+    :Hiển thị thông báo "Tài khoản hoặc mật khẩu không chính xác";
+  endif
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 2: Xem tổng quan Dashboard (Admin)
+
+start
+:Admin đăng nhập thành công vào hệ thống;
+:Hệ thống truy vấn CSDL lấy số liệu thống kê thời gian thực;
+
+:Hiển thị Bảng điều khiển (Dashboard) bao gồm:
+- Thẻ chỉ số (Stat Cards): Số đơn hôm nay, Đơn chờ duyệt, Đang thực hiện, Đã hủy
+- Biểu đồ tóm tắt doanh thu dự kiến / thực tế
+- Danh sách lịch hẹn sắp diễn ra trong ngày;
+
+if (Admin bấm nút "Tải lại dữ liệu" hoặc có sự kiện mới?) then (Có)
+  :Hệ thống gửi request làm mới dữ liệu (Refresh/AJAX);
+  :Cập nhật lại các thẻ chỉ số và danh sách lịch hẹn;
+else (Không)
+  :Giữ nguyên hiển thị Dashboard hiện tại;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 3: Quản lý danh mục Dịch vụ (Admin)
+
+start
+:Admin truy cập trang "Quản lý Dịch vụ";
+:Hệ thống hiển thị danh sách các dịch vụ hiện có;
+
+if (Admin chọn thao tác nào?) then (Thêm dịch vụ mới)
+  :Admin bấm "Thêm dịch vụ";
+  :Nhập: Tên dịch vụ, Danh mục, Giá tiền, Thời lượng (phút), Mô tả, Ảnh;
+  :Hệ thống kiểm tra dữ liệu bắt buộc (Tên, Giá > 0, Thời lượng > 0);
+  if (Dữ liệu hợp lệ?) then (Hợp lệ)
+    :Lưu dịch vụ mới vào CSDL và thông báo thành công;
+  else (Lỗi)
+    :Báo lỗi và yêu cầu nhập lại;
+  endif
+
+else if (Sửa dịch vụ) then (Chỉnh sửa)
+  :Admin chọn dịch vụ và bấm "Sửa";
+  :Cập nhật các thông tin cần thay đổi và bấm "Lưu";
+  :Hệ thống cập nhật thông tin dịch vụ vào CSDL;
+
+else (Xóa / An dịch vụ)
+  :Admin bấm "Xóa/Vô hiệu hóa" dịch vụ;
+  :Hệ thống thực hiện "Xóa mềm" (Soft Delete) / Đổi trạng thái sang Inactive;
+  :Dịch vụ ẩn khỏi trang khách hàng nhưng giữ nguyên dữ liệu lịch sử đặt đơn;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 4: Quản lý thông tin Nhân viên (Admin)
+
+start
+:Admin truy cập trang "Quản lý Nhân viên";
+:Hệ thống hiển thị danh sách toàn bộ nhân viên/thợ;
+
+if (Admin chọn thao tác nào?) then (Tạo tài khoản thợ mới)
+  :Admin bấm "Thêm nhân viên";
+  :Nhập: Họ tên, SĐT, Email, Tên đăng nhập, Mật khẩu ban đầu, Chuyên môn;
+  :Hệ thống kiểm tra trùng lặp Tên đăng nhập / SĐT;
+  if (Không trùng lặp?) then (Hợp lệ)
+    :Tạo tài khoản nhân viên mới và cấp quyền đăng nhập;
+  else (Trùng lặp)
+    :Báo lỗi "Số điện thoại hoặc Tên đăng nhập đã tồn tại";
+  endif
+
+else if (Sửa / Đổi chuyên môn) then (Cập nhật)
+  :Admin chọn nhân viên và chỉnh sửa thông tin / kỹ năng chuyên môn;
+  :Lưu thông tin cập nhật vào CSDL;
+
+else (Khóa / Kích hoạt tài khoản)
+  :Admin chuyển đổi trạng thái tài khoản (Activate / Block);
+  :Nếu bị Block, nhân viên không thể đăng nhập và không nhận lịch hẹn mới;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 5: Phân công ca làm việc (Admin)
+
+start
+:Admin truy cập trang "Lịch trực / Phân công ca làm việc";
+:Admin chọn Tuần / Tháng cần xếp lịch;
+:Hệ thống hiển thị bảng Ma trận (Nhân viên x Các ngày trong tuần);
+
+:Admin gán Ca làm việc (Ca sáng, Ca chiều, Ca gãy) hoặc Ngày nghỉ (Day off) cho từng nhân viên;
+:Admin bấm "Lưu bảng phân công";
+
+:Hệ thống kiểm tra quy tắc phân công;
+if (Có nhân viên bị trùng ca hoặc xếp quá giờ quy định?) then (Xung đột)
+  :Hệ thống cảnh báo lỗi xếp ca;
+  :Yêu cầu Admin điều chỉnh lại;
+else (Hợp lệ)
+  :Hệ thống lưu lịch phân công ca vào CSDL;
+  :Tự động mở các khung giờ đặt lịch tương ứng cho khách hàng trên website public;
+  :Hiển thị thông báo "Đã lưu bảng phân công ca làm việc";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 6: Quản lý danh sách lịch hẹn toàn hệ thống (Admin)
+
+start
+:Admin truy cập trang "Quản lý Lịch hẹn";
+:Hệ thống tải danh sách toàn bộ đơn đặt lịch từ CSDL;
+
+fork
+  :Admin chọn lọc theo Ngày / Khoảng ngày;
+fork again
+  :Admin chọn lọc theo Trạng thái (Chờ duyệt, Xác nhận, Đang làm, Hoàn thành, Hủy);
+fork again
+  :Admin chọn lọc theo Nhân viên phụ trách;
+fork again
+  :Admin nhập từ khóa tìm kiếm (Tên khách / SĐT / Mã lịch);
+end fork
+
+:Hệ thống xử lý truy vấn và hiển thị danh sách kết quả phù hợp;
+:Hiển thị tóm tắt: Mã đơn, Khách hàng, Dịch vụ, Thợ, Ngày giờ, Trạng thái;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 7: Duyệt hoặc Hủy lịch hẹn (Admin)
+
+start
+:Admin mở chi tiết một đơn lịch hẹn đang ở trạng thái 'Chờ duyệt';
+
+if (Admin chọn thao tác nào?) then (Xác nhận / Duyệt đơn)
+  :Admin bấm nút "Duyệt đơn";
+  :Hệ thống chuyển trạng thái đơn sang 'Đã xác nhận';
+  :Hệ thống đồng bộ lịch làm việc của thợ tương ứng;
+  :Gửi thông báo thành công đến hệ thống và khách hàng;
+
+else (Hủy đơn)
+  :Admin bấm nút "Hủy đơn";
+  :Hệ thống hiển thị popup yêu cầu nhập Lý do hủy;
+  :Admin nhập lý do và bấm "Xác nhận hủy";
+  :Hệ thống chuyển trạng thái đơn sang 'Đã hủy';
+  :Giải phóng khung giờ và thợ phục vụ;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 8: Phân công / Đổi thợ phục vụ (Admin)
+
+start
+:Admin mở chi tiết lịch hẹn cần phân công hoặc đổi thợ;
+:Admin chọn thay đổi nhân viên phục vụ từ danh sách thợ đang rảnh;
+:Admin bấm "Lưu thay đổi thợ";
+:Hệ thống kiểm tra xung đột thời gian của thợ mới được chọn;
+
+if (Thợ mới ĐÃ có lịch hẹn bị trùng giờ?) then (Bị trùng lịch)
+  :Hệ thống hiển thị cảnh báo lỗi trùng lịch;
+  :Yêu cầu Admin chọn thợ khác hoặc dời giờ hẹn;
+else (Không trùng lịch)
+  :Hệ thống cập nhật thợ mới vào đơn đặt lịch;
+  :Gửi thông báo cập nhật công việc mới tới tài khoản của nhân viên đó;
+  :Hiển thị thông báo "Cập nhật thợ thành công";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 9: Tạo lịch hẹn Walk-in (Admin)
+
+start
+:Admin truy cập trang Quản lý lịch và bấm "Tạo lịch hẹn mới (Walk-in)";
+:Admin nhập thông tin khách: Họ tên, Số điện thoại;
+:Admin chọn Dịch vụ, Thợ phục vụ, Ngày và Khung giờ;
+:Admin bấm "Xác nhận tạo đơn";
+:Hệ thống thực hiện kiểm tra chống trùng lịch y hệt quy trình đặt online;
+
+if (Khung giờ & Thợ hợp lệ - Không trùng?) then (Hợp lệ)
+  :Hệ thống tạo đơn mới trong CSDL;
+  :Tự động chuyển trạng thái đơn sang 'Đã xác nhận' hoặc 'Đang thực hiện';
+  :Hiển thị thông báo "Tạo lịch hẹn walk-in thành công";
+else (Bị trùng lịch)
+  :Hệ thống báo lỗi trùng khung giờ;
+  :Yêu cầu Admin điều chỉnh lại thời gian hoặc thợ;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 10: Xem lịch biểu toàn hệ thống (Admin)
+
+start
+:Admin truy cập trang "Lịch biểu tổng quan (Calendar)";
+:Hệ thống tải toàn bộ lịch hẹn và phân bổ theo các cột Nhân viên (hoặc Khung giờ) theo Ngày/Tuần;
+:Hệ thống hiển thị các khối màu biểu thị trạng thái lịch hẹn (Xanh: Xác nhận, Vàng: Chờ duyệt, Xám: Hoàn thành);
+
+if (Admin bấm vào một khối lịch trên bảng lịch?) then (Có)
+  :Hệ thống mở popup chi tiết tóm tắt đơn hẹn;
+  :Admin có thể thực hiện nhanh thao tác Duyệt, Sửa hoặc Hủy đơn ngay từ popup;
+else (Không)
+  :Admin tiếp tục quan sát mật độ đặt lịch của tiệm;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 11: Quản lý Danh mục Dịch vụ (Admin)
+
+start
+:Admin truy cập trang "Quản lý Danh mục";
+:Hệ thống hiển thị danh sách các danh mục dịch vụ hiện có;
+
+if (Admin chọn thao tác nào?) then (Thêm danh mục)
+  :Admin bấm "Thêm danh mục mới";
+  :Nhập: Tên danh mục, Mô tả, Thứ tự hiển thị;
+  :Admin bấm "Lưu";
+  :Hệ thống lưu danh mục mới vào CSDL và cập nhật menu phía Khách hàng;
+
+else if (Sửa danh mục) then (Chỉnh sửa)
+  :Admin chọn danh mục và chỉnh sửa thông tin;
+  :Admin bấm "Cập nhật";
+  :Hệ thống lưu thay đổi vào CSDL;
+
+else (Xóa danh mục)
+  :Admin chọn "Xóa danh mục";
+  :Hệ thống kiểm tra các dịch vụ đang thuộc danh mục này;
+  if (Danh mục đang chứa dịch vụ?) then (Có dịch vụ)
+    :Hệ thống hiển thị cảnh báo;
+    :Admin chọn di chuyển dịch vụ sang danh mục khác hoặc hủy thao tác;
+  else (Không có dịch vụ)
+    :Hệ thống xóa/ẩn danh mục khỏi CSDL;
+  endif
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 12: Cấu hình Giờ hoạt động & Quy tắc (Admin)
+
+start
+:Admin truy cập trang "Cấu hình Thời gian Vận hành";
+
+if (Admin chọn loại cấu hình nào?) then (Cài đặt giờ mở/đóng cửa hằng ngày)
+  :Admin thiết lập giờ mở cửa, đóng cửa và độ dài mỗi slot (VD: 30 phút) theo từng ngày trong tuần;
+  
+else if (Cài đặt ngày nghỉ lễ / Nghỉ đột xuất) then (Khóa ngày nghỉ)
+  :Admin chọn ngày nghỉ cụ thể trên lịch;
+  :Hệ thống khóa toàn bộ việc đặt lịch online trong ngày đó;
+
+else (Cài đặt quy tắc đặt / hủy lịch)
+  :Admin nhập thời gian đặt trước tối thiểu và thời hạn cho phép hủy lịch (VD: trước 2 tiếng);
+endif
+
+:Admin bấm "Lưu cấu hình";
+:Hệ thống cập nhật quy tắc mới và áp dụng ngay lập tức cho các giao dịch đặt lịch trên website public;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 13: Xem báo cáo thống kê & Doanh thu (Admin)
+
+start
+:Admin truy cập mục "Báo cáo & Thống kê";
+:Admin chọn khoảng thời gian báo cáo (Theo ngày, tuần, tháng hoặc tùy chỉnh);
+
+:Hệ thống truy vấn CSDL và tính toán dữ liệu:
+- Tổng số đơn hẹn, Tỷ lệ hoàn thành, Tỷ lệ hủy
+- Tổng doanh thu dự kiến & Doanh thu thực tế;
+
+:Hệ thống hiển thị các thẻ chỉ số và biểu đồ tăng trưởng (Cột / Đường);
+
+if (Admin muốn xuất file dữ liệu?) then (Xuất Báo cáo)
+  :Admin bấm "Xuất Excel / CSV";
+  :Hệ thống xuất dữ liệu báo cáo ra file Excel để tải về máy;
+else (Chỉ xem)
+  :Admin theo dõi các chỉ số vận hành trên giao diện;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 14: Quản lý Đánh giá & Phản hồi (Admin)
+
+start
+:Admin truy cập trang "Quản lý Đánh giá & Phản hồi";
+:Hệ thống lấy danh sách bình luận, số sao đánh giá từ CSDL;
+
+:Admin sử dụng bộ lọc:
+- Lọc theo Số sao (1 đến 5 sao)
+- Lọc theo Nhân viên được đánh giá;
+
+:Admin duyệt danh sách các phản hồi của khách;
+
+if (Phát hiện bình luận vi phạm / Ngôn từ không phù hợp?) then (Vi phạm)
+  :Admin bấm nút "Ẩn đánh giá";
+  :Hệ thống cập nhật trạng thái ẩn bình luận khỏi giao diện public;
+else (Phù hợp)
+  :Admin giữ nguyên trạng thái hiển thị của đánh giá;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 15: Tra cứu Nhật ký lịch hẹn - Audit Log (Admin)
+
+start
+:Admin mở chi tiết một đơn lịch hẹn cụ thể;
+:Admin chọn mục "Lịch sử thao tác (Audit Log)";
+:Hệ thống truy vấn CSDL lấy danh sách các nhật ký sự kiện liên quan đến đơn hẹn đó;
+
+:Hệ thống hiển thị danh sách dòng thời gian (Timeline) bao gồm:
+- Mốc thời gian (Timestamp)
+- Tên người thực hiện (Khách hàng / Nhân viên A / Admin B)
+- Hành vi (Tạo đơn, Duyệt đơn, Đổi thợ, Chuyển trạng thái, Hủy đơn);
+
+:Admin kiểm tra thông tin đối soát để làm rõ trách nhiệm nếu xảy ra khiếu nại;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 16: Quản lý Khách hàng (Admin)
+
+start
+:Admin truy cập trang "Quản lý Khách hàng";
+:Hệ thống tải danh sách toàn bộ khách hàng đã đăng ký hoặc đặt lịch;
+:Hiển thị tóm tắt: Họ tên, SĐT, Email, Tổng số đơn hẹn, Số lần hủy (No-show);
+
+if (Admin bấm vào một khách hàng cụ thể?) then (Xem chi tiết)
+  :Hệ thống mở lịch sử toàn bộ các buổi hẹn cũ và tổng chi tiêu ước tính của khách đó;
+  
+  if (Khách hàng có lịch sử gian lận / đặt ảo nhiều lần?) then (Khách hàng xấu)
+    :Admin bấm nút "Đưa vào danh sách đen (Blacklist)";
+    :Hệ thống khóa quyền đặt lịch online của số điện thoại đó;
+  else (Khách hàng bình thường)
+    :Admin theo dõi thông tin bình thường;
+  endif
+else (Không)
+  :Admin tiếp tục tra cứu theo từ khóa SĐT hoặc tên;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 17: Xem báo cáo năng suất nhân viên (Admin)
+
+start
+:Admin truy cập mục "Báo cáo Nhân sự / Hiệu suất thợ";
+:Admin chọn khoảng thời gian báo cáo (Tuần này, Tháng này, hoặc tùy chỉnh);
+:Hệ thống truy vấn CSDL tính toán tổng hợp cho từng nhân viên:
+- Tổng số ca đã phục vụ
+- Tổng thời lượng phục vụ
+- Điểm đánh giá trung bình (Số sao);
+
+:Hệ thống hiển thị bảng so sánh năng suất toàn bộ nhân viên trong tiệm;
+
+if (Admin muốn lưu trữ báo cáo?) then (Xuất file)
+  :Admin bấm nút "Xuất Excel / CSV báo cáo nhân sự";
+  :Hệ thống tải file báo cáo về máy;
+else (Chỉ xem)
+  :Admin theo dõi trực tiếp trên giao diện để làm căn cứ tính hoa hồng / thưởng;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 18: Cài đặt thông tin cửa hàng (Admin)
+
+start
+:Admin truy cập trang "Cài đặt Cửa hàng / Thông tin tiệm";
+:Admin cập nhật các thông tin cấu hình:
+- Tên cửa hàng, Địa chỉ, Hotline, Email liên hệ
+- Link bản đồ (Google Maps), Fanpage Facebook
+- Hình ảnh Logo & Banner quảng cáo;
+:Admin bấm nút "Lưu thay đổi";
+
+:Hệ thống kiểm tra định dạng và kích thước ảnh tải lên;
+if (Dữ liệu hợp lệ?) then (Hợp lệ)
+  :Hệ thống lưu thông tin mới vào CSDL;
+  :Cập nhật tức thì trên Header, Footer và trang Liên hệ của trang Khách hàng (Public);
+  :Hiển thị thông báo "Cập nhật thông tin cửa hàng thành công";
+else (Không hợp lệ)
+  :Hệ thống báo lỗi và yêu cầu điều chỉnh lại;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 19: Xử lý xung đột lịch hẹn thủ công (Admin)
+
+start
+:Hệ thống tự động quét và phát hiện đơn hẹn bị va chạm thời gian (Trùng thợ/Trùng khung giờ);
+:Hệ thống hiển thị biểu tượng Cảnh báo đỏ trên giao diện Quản lý lịch hẹn;
+:Admin bấm vào biểu tượng cảnh báo để mở Popup xử lý xung đột;
+
+:Hệ thống hiển thị 2 đơn đang bị xung đột thời gian;
+if (Admin chọn phương án xử lý nào?) then (Đổi thợ rảnh khác cho 1 đơn)
+  :Admin chọn thợ thay thế chưa bận lịch trong khung giờ đó và bấm lưu;
+else if (Dời giờ hẹn sang slot khác) then (Đổi giờ)
+  :Admin chọn dịch chuyển thời gian sang khung giờ trống kế tiếp;
+else (Hủy một đơn)
+  :Admin chọn hủy đơn và hệ thống tự động ghi nhận lý do xung đột hệ thống;
+endif
+
+:Hệ thống giải quyết xong xung đột và làm mất cảnh báo đỏ;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 20: Quản lý phân quyền Admin phụ (Admin)
+
+start
+:Admin (Super Admin tối cao) truy cập mục "Quản lý Tài khoản & Phân quyền";
+:Hệ thống hiển thị danh sách các tài khoản quản trị viên phụ (Lễ tân / Quản lý chi nhánh);
+
+if (Admin chọn thao tác nào?) then (Tạo tài khoản Admin phụ mới)
+  :Admin bấm "Thêm tài khoản quản trị";
+  :Nhập: Tên, SĐT, Mật khẩu và chọn Vai trò / Cấp bậc quyền hạn (VD: Lễ tân - Chỉ được duyệt lịch);
+  :Hệ thống tạo tài khoản mới thành công;
+
+else if (Chỉnh sửa / Thu hồi quyền) then (Sửa/Khóa)
+  :Admin thay đổi mức phân quyền hoặc khóa tài khoản quản lý phụ bất cứ lúc nào;
+  :Hệ thống cập nhật ngay lập tức quyền hạn truy cập của tài khoản đó;
+endif
+
+stop
+@enduml)

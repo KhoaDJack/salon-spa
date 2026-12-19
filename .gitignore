@@ -1,0 +1,29 @@
+# Thư mục hồ sơ thực tập cá nhân (không đưa lên GitHub công khai)
+ho_so_thuc_tap/
+
+# Bản nháp cũ, thư mục tạm & tệp lưu trữ trung gian
+File cũ/
+scratch/
+legacy_html/
+.skill/
+Screenshots/
+
+# Các bản Word cũ ở thư mục gốc & tệp nháp trung gian
+Bao_cao_Tot_nghiep_Salon_Spa_LHU.docx
+Bao_cao_Tot_nghiep_Salon_Spa_LHU_v2_logo_Khoa.docx
+Huong_dan_Thuyet_minh_7_8_Phut_Salon_Spa_LHU.docx
+Logo_LHU_Vi (1).png
+index.html
+phản hồi từ giáo viên/Bao_cao_Tot_nghiep_Salon_Spa_gopy.docx
+phản hồi từ giáo viên/Ghi_chu_sua_bao_cao_nhom_van_ban.md
+phản hồi từ giáo viên/Phản hồi từ người dùng/*.pdf
+phản hồi từ giáo viên/Tai_lieu_khao_sat/
+
+# Tệp khóa tạm của Microsoft Office & hệ điều hành
+~$*
+*.tmp
+*.bak
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,385 @@
+(@startuml
+title User Flow 1: Đăng nhập hệ thống (Nhân viên)
+
+start
+:Nhân viên truy cập trang đăng nhập;
+:Nhân viên nhập Tên đăng nhập / SĐT và Mật khẩu;
+:Nhân viên bấm nút "Đăng nhập";
+:Hệ thống xác thực thông tin tài khoản và phân quyền;
+
+if (Thông tin tài khoản chính xác & Vai trò là Nhân viên?) then (Hợp lệ)
+  :Lưu phiên đăng nhập (Session / Token);
+  :Hệ thống chuyển hướng nhân viên vào Dashboard công việc cá nhân;
+else (Sai thông tin / Sai phân quyền)
+  :Hệ thống hiển thị thông báo lỗi "Tên đăng nhập hoặc mật khẩu không chính xác";
+  :Giữ nguyên ở trang đăng nhập để nhập lại;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 2: Xem lịch làm việc trong ngày (Nhân viên)
+
+start
+:Nhân viên đăng nhập thành công vào hệ thống;
+:Giao diện mặc định tải dữ liệu lịch hẹn của ngày hiện tại (Hôm nay);
+:Hệ thống truy vấn CSDL lấy danh sách các đơn đặt lịch được phân công cho nhân viên trong ngày;
+
+if (Có lịch hẹn được phân công?) then (Có)
+  :Hệ thống sắp xếp các lịch hẹn theo mốc thời gian từ sớm đến muộn;
+  :Hiển thị chi tiết: Giờ hẹn, Tên khách hàng, SĐT, Dịch vụ, Trạng thái đơn;
+else (Không có lịch)
+  :Hệ thống hiển thị thông báo "Hôm nay bạn chưa có lịch hẹn nào được phân công";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 3: Xem chi tiết lịch hẹn (Nhân viên)
+
+start
+:Nhân viên ở danh sách lịch hẹn trong ngày;
+:Nhân viên bấm chọn một lịch hẹn cụ thể;
+:Hệ thống truy vấn lấy thông tin chi tiết của đơn (Booking ID);
+
+:Hệ thống mở giao diện chi tiết hiển thị:
+- Mã lịch hẹn & Thông tin khách hàng
+- Danh sách dịch vụ, giá tiền, tổng thời lượng dự kiến (X phút)
+- Ghi chú riêng từ khách hàng (nếu có)
+- Lịch sử thay đổi trạng thái đơn;
+:Hiển thị các nút thao tác chuyển trạng thái phù hợp;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 4: Xác nhận lịch hẹn (Nhân viên)
+
+start
+:Nhân viên mở chi tiết đơn lịch hẹn;
+
+if (Trạng thái đơn đang là 'Chờ duyệt' VÀ thuộc phân công của nhân viên?) then (Được phép duyệt)
+  :Nhân viên bấm nút "Xác nhận lịch";
+  :Hệ thống cập nhật trạng thái đơn thành 'Đã xác nhận';
+  :Hệ thống ghi nhận mốc thời gian và lưu lại nhật ký thao tác (Audit log);
+  :Hiển thị thông báo "Đã xác nhận lịch hẹn thành công";
+  :Cập nhật trạng thái hiển thị mới phía Khách hàng;
+else (Không phải đơn chờ duyệt)
+  :Vô hiệu hóa nút xác nhận / Báo lỗi không thể thao tác;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 5: Cập nhật trạng thái Đang thực hiện (Nhân viên)
+
+start
+:Nhân viên chuẩn bị đón khách vào làm dịch vụ;
+:Nhân viên mở chi tiết lịch hẹn;
+
+if (Trạng thái đơn hiện tại là 'Đã xác nhận'?) then (Hợp lệ)
+  :Nhân viên bấm nút "Bắt đầu làm (Đang thực hiện)";
+  :Hệ thống cập nhật trạng thái đơn chuyển thành 'Đang thực hiện';
+  :Hệ thống khóa khung giờ thực tế, ghi nhận nhân viên đang bận phục vụ;
+  :Cập nhật giao diện hiển thị trạng thái mới;
+else (Chưa xác nhận)
+  :Báo lỗi "Lịch hẹn cần được xác nhận trước khi bắt đầu thực hiện";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 6: Hoàn thành buổi dịch vụ (Nhân viên)
+
+start
+:Nhân viên thực hiện xong dịch vụ cho khách;
+:Nhân viên mở chi tiết lịch hẹn đang làm;
+
+if (Trạng thái đơn là 'Đang thực hiện' HOẶC 'Đã xác nhận'?) then (Hợp lệ)
+  :Nhân viên bấm nút "Hoàn thành dịch vụ";
+  :Hệ thống cập nhật trạng thái đơn thành 'Đã hoàn thành';
+  :Hệ thống ghi nhận mốc thời gian kết thúc thực tế và giải phóng lịch trình nhân viên;
+  :Đưa đơn vào danh sách lịch sử phục vụ trong ngày của nhân viên;
+  :Hiển thị thông báo "Đã hoàn thành dịch vụ thành công";
+else (Không hợp lệ)
+  :Báo lỗi "Không thể hoàn thành đơn khi chưa bắt đầu thực hiện";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 7: Hủy lịch hẹn đột xuất (Nhân viên)
+
+start
+:Nhân viên mở chi tiết lịch hẹn cần hủy;
+
+if (Trạng thái đơn chưa hoàn thành và chưa hủy?) then (Được phép hủy)
+  :Nhân viên bấm nút "Hủy lịch hẹn";
+  :Hệ thống hiển thị popup yêu cầu nhập Lý do hủy;
+  :Nhân viên nhập lý do cụ thể và bấm "Xác nhận hủy";
+  
+  :Hệ thống chuyển trạng thái đơn sang 'Đã hủy';
+  :Giải phóng khung giờ và thông báo sự cố lên trang Quản trị (Admin);
+  :Hiển thị thông báo "Đã hủy lịch hẹn thành công";
+else (Đơn đã hoàn thành/hủy)
+  :Không cho phép thao tác hủy;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 8: Xem lịch biểu cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Lịch biểu (Calendar)";
+:Hệ thống truy vấn lịch hẹn và phân công ca trực của nhân viên;
+:Hệ thống hiển thị giao diện lịch tương tác (dạng Ngày / Tuần);
+
+:Hiển thị các khối màu (blocks) tương ứng với thời lượng dịch vụ đã đặt;
+
+if (Nhân viên bấm vào một khối lịch hẹn trên bảng?) then (Có)
+  :Hệ thống mở popup hiển thị nhanh thông tin tóm tắt khách hàng và dịch vụ;
+else (Không)
+  :Nhân viên tiếp tục quan sát mật độ ca làm việc;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 9: Đăng ký thời gian bận cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Đăng ký thời gian bận / Nghỉ";
+:Nhân viên chọn Ngày và Khoảng thời gian muốn khóa (VD: 12:00 - 13:00);
+:Nhân viên bấm nút "Khóa khung giờ / Gửi yêu cầu";
+:Hệ thống kiểm tra xung đột trong khoảng thời gian đó;
+
+if (Khoảng thời gian đó ĐÃ có khách đặt lịch hẹn?) then (Bị trùng lịch)
+  :Hệ thống báo lỗi "Bạn đã có lịch hẹn trong khung giờ này, vui lòng xử lý lịch trước";
+else (Trống lịch)
+  :Hệ thống đánh dấu khoảng thời gian đó là 'Bận / Nghỉ cá nhân';
+  :Khóa khung giờ trên hệ thống đặt lịch online của khách hàng;
+  :Hiển thị thông báo "Đã cập nhật lịch bận cá nhân thành công";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 10: Tìm kiếm & Lọc lịch hẹn cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập danh sách lịch hẹn cá nhân;
+
+fork
+  :Nhân viên chọn bộ lọc Ngày (Hôm nay, Ngày mai, Tuần này);
+fork again
+  :Nhân viên chọn bộ lọc Trạng thái (Chờ duyệt, Xác nhận, Đang làm, Hoàn thành, Hủy);
+fork again
+  :Nhân viên nhập từ khóa tìm kiếm (Tên khách / SĐT);
+end fork
+
+:Hệ thống xử lý truy vấn và lọc dữ liệu;
+:Hiển thị danh sách kết quả khớp với điều kiện lọc của nhân viên;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 11: Xem lịch sử phục vụ (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Lịch sử phục vụ";
+:Hệ thống truy vấn CSDL lấy danh sách các lịch hẹn do chính nhân viên thực hiện có trạng thái 'Đã hoàn thành';
+:Nhân viên chọn khoảng thời gian cần xem (Theo tuần / Theo tháng);
+
+if (Có dữ liệu lịch sử trong kỳ?) then (Có)
+  :Hệ thống hiển thị danh sách chi tiết các ca đã hoàn thành;
+  :Hệ thống tính toán và hiển thị Tổng số ca đã làm cùng Tổng thời lượng phục vụ;
+else (Không)
+  :Hệ thống hiển thị thông báo "Chưa có lịch sử phục vụ trong khoảng thời gian này";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 12: Xem đánh giá của khách hàng (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Đánh giá của tôi";
+:Hệ thống truy vấn CSDL lấy điểm số và bình luận của khách hàng liên kết với nhân viên;
+
+:Hệ thống hiển thị tổng quan: Điểm đánh giá trung bình (VD: 4.8 / 5.0 sao);
+:Hệ thống hiển thị danh sách chi tiết các nhận xét gồm: Số sao, Nội dung, Tên dịch vụ, Ngày đánh giá;
+
+if (Nhân viên muốn tương tác với đánh giá?) then (Có)
+  :Nhân viên chỉ có quyền xem (Hệ thống không cho phép nhân viên sửa hoặc xóa đánh giá của khách);
+else (Không)
+  :Nhân viên theo dõi phản hồi để rút kinh nghiệm;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 13: Cập nhật hồ sơ cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập trang "Hồ sơ cá nhân / Cài đặt thợ";
+:Nhân viên chỉnh sửa các trường thông tin cho phép:
+- Ảnh đại diện (Avatar)
+- Tiểu sử ngắn giới thiệu bản thân
+- Số điện thoại liên hệ
+- Danh sách dịch vụ chuyên môn phụ trách;
+:Nhân viên bấm nút "Lưu thay đổi";
+
+:Hệ thống kiểm tra tính hợp lệ của dữ liệu;
+if (Dữ liệu hợp lệ?) then (Hợp lệ)
+  :Hệ thống cập nhật thông tin mới vào CSDL;
+  :Thông tin tự động hiển thị công khai ngay lập tức trên trang khách hàng;
+  :Hiển thị thông báo "Cập nhật hồ sơ thành công";
+else (Không hợp lệ)
+  :Hệ thống báo lỗi và yêu cầu nhập lại các trường bắt buộc;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 14: Nhận thông báo lịch hẹn mới (Nhân viên)
+
+start
+:Hệ thống ghi nhận có lịch hẹn mới được Admin gán cho nhân viên;
+:Hệ thống phát tín hiệu thông báo thời gian thực (Real-time notification);
+
+fork
+  :Hiển thị số lượng chưa đọc tăng lên trên biểu tượng Chuông thông báo (Badge count);
+fork again
+  :Hiển thị pop-up thông báo tóm tắt: "Bạn có lịch hẹn mới lúc [Giờ] với khách [Tên]";
+end fork
+
+if (Nhân viên bấm vào thông báo?) then (Có)
+  :Hệ thống điều hướng trực tiếp đến trang chi tiết lịch hẹn đó;
+else (Không)
+  :Thông báo vẫn được lưu trong danh sách thông báo của nhân viên;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 15: Xem lịch phân công ca trực (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Lịch làm việc / Ca trực";
+:Hệ thống truy vấn bảng phân công ca tuần/tháng do Quản trị viên thiết lập;
+:Hệ thống hiển thị bảng lịch trực chi tiết cho nhân viên;
+
+:Hiển thị rõ các ca làm việc (VD: Ca sáng 08:00 - 12:00, Ca chiều 13:30 - 18:00) hoặc ngày nghỉ định kỳ (Day off);
+
+if (Nhân viên muốn thay đổi ca trực?) then (Có)
+  :Hệ thống nhắc nhở: "Nhân viên không có quyền tự sửa ca trực, vui lòng liên hệ Admin để xin đổi ca";
+else (Không)
+  :Nhân viên nắm bắt thời gian để chủ động công việc;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 16: Đổi mật khẩu cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập trang Cài đặt tài khoản / Đổi mật khẩu;
+:Nhân viên nhập: Mật khẩu hiện tại, Mật khẩu mới, Xác nhận mật khẩu mới;
+:Nhân viên bấm nút "Cập nhật mật khẩu";
+:Hệ thống kiểm tra tính hợp lệ và xác thực mật khẩu hiện tại;
+
+if (Mật khẩu hiện tại đúng VÀ mật khẩu mới đạt chuẩn tối thiểu 6 ký tự VÀ khớp nhau?) then (Hợp lệ)
+  :Hệ thống mã hóa mật khẩu mới và lưu vào CSDL;
+  :Hiển thị thông báo "Đổi mật khẩu thành công";
+  :Yêu cầu nhân viên đăng nhập lại bằng mật khẩu mới (tùy chọn bảo mật);
+else (Không hợp lệ)
+  :Hệ thống báo lỗi (Sai mật khẩu cũ, mật khẩu mới quá ngắn hoặc không khớp);
+  :Yêu cầu nhập lại thông tin;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 17: Thêm ghi chú kỹ thuật (Nhân viên)
+
+start
+:Nhân viên mở chi tiết lịch hẹn đã ở trạng thái 'Đã hoàn thành';
+:Nhân viên tìm đến ô nhập "Ghi chú kỹ thuật / Nội bộ";
+:Nhân viên nhập nội dung chuyên môn (VD: công thức nhuộm, tình trạng da đầu của khách);
+:Nhân viên bấm nút "Lưu ghi chú";
+:Hệ thống cập nhật ghi chú vào CSDL liên kết với mã khách hàng và lịch hẹn;
+
+:Hệ thống hiển thị nhãn xác nhận "Đã lưu ghi chú";
+:Lưu ý: Ghi chú này chỉ hiển thị nội bộ cho Nhân viên và Admin xem, ẩn đối với Khách hàng;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 18: Xem báo cáo năng suất cá nhân (Nhân viên)
+
+start
+:Nhân viên truy cập mục "Báo cáo cá nhân / Thống kê hiệu suất";
+:Nhân viên chọn Tháng / Năm cần xem báo cáo;
+:Hệ thống truy vấn CSDL tính toán các chỉ số trong kỳ của nhân viên:
+- Tổng số ca hoàn thành (Total Bookings)
+- Tỷ lệ hoàn thành (Completion Rate)
+- Điểm đánh giá trung bình (Average Rating);
+
+:Hệ thống hiển thị các thẻ chỉ số và biểu đồ tổng quan;
+:Nhân viên theo dõi dữ liệu để nắm bắt năng suất làm việc và làm căn cứ đối soát hoa hồng;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 19: Xin đổi ca làm việc (Nhân viên)
+
+start
+:Nhân viên chọn lịch hẹn hoặc ca làm việc cần đổi và bấm "Gửi yêu cầu đổi ca";
+:Hệ thống mở popup chọn đồng nghiệp muốn chuyển giao và nhập lý do;
+:Nhân viên chọn đồng nghiệp B và bấm "Gửi yêu cầu";
+
+:Hệ thống tạo yêu cầu đổi ca ở trạng thái 'Chờ duyệt';
+:Hệ thống gửi thông báo đến tài khoản của đồng nghiệp B hoặc Quản trị viên (Admin);
+
+if (Đồng nghiệp / Admin phê duyệt yêu cầu?) then (Đồng ý)
+  :Hệ thống cập nhật lại người phụ trách lịch hẹn / ca trực trên hệ thống;
+  :Thông báo "Đổi ca thành công";
+else (Từ chối)
+  :Thông báo "Yêu cầu đổi ca bị từ chối";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 20: Đăng xuất an toàn (Nhân viên)
+
+start
+:Nhân viên bấm nút "Đăng xuất" trên góc giao diện tài khoản;
+:Hệ thống hủy phiên làm việc hiện tại (Xóa Session / Token);
+:Hệ thống điều hướng người dùng về trang Đăng nhập chính;
+
+:Nhân viên đã đăng xuất hoàn toàn khỏi thiết bị;
+:Bảo mật: Nhấn nút Back trên trình duyệt sẽ không thể quay lại trang quản lý nội bộ;
+
+stop
+@enduml)
+

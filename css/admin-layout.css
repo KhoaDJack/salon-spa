@@ -1,0 +1,228 @@
+body.admin-layout {
+    padding-left: 0;
+    transition: padding-left 0.28s ease;
+}
+
+body.admin-layout.sidebar-open {
+    padding-left: 220px;
+}
+
+.admin-menu-toggle {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1060;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: rgba(17, 24, 39, 0.96);
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.22);
+    transition: left 0.28s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-menu-toggle i {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.admin-menu-toggle:hover {
+    color: #fff;
+    background: #2563eb;
+}
+
+.admin-menu-toggle:active {
+    transform: scale(0.96);
+}
+
+body.sidebar-open .admin-menu-toggle {
+    left: 232px;
+}
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    color: #e5e7eb;
+    background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 6px 0 18px rgba(15, 23, 42, 0.12);
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+}
+
+body.sidebar-open .admin-sidebar {
+    transform: translateX(0);
+}
+
+.admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1039;
+    visibility: hidden;
+    opacity: 0;
+    background: rgba(15, 23, 42, 0.32);
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+body.sidebar-open .admin-sidebar-backdrop {
+    visibility: visible;
+    opacity: 1;
+}
+
+.admin-sidebar-brand {
+    height: 72px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-brand:hover {
+    color: #fff;
+}
+
+.brand-icon {
+    font-size: 25px;
+    line-height: 1;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-text strong {
+    font-size: 16px;
+}
+
+.brand-text small {
+    margin-top: 4px;
+    color: #93c5fd;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.admin-sidebar-nav {
+    flex: 1;
+    padding: 12px 10px;
+    overflow-y: auto;
+}
+
+.admin-sidebar-link,
+.admin-sidebar-website {
+    min-height: 46px;
+    margin-bottom: 4px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #cbd5e1;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-sidebar-link i,
+.admin-sidebar-website i {
+    width: 22px;
+    flex: 0 0 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.admin-sidebar-link:hover,
+.admin-sidebar-website:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-link.active {
+    color: #fff;
+    background: #2563eb;
+    box-shadow: 0 7px 14px rgba(37, 99, 235, 0.25);
+}
+
+.admin-sidebar-link.active i {
+    color: #fff;
+}
+
+.admin-sidebar-website {
+    margin: 10px;
+    color: #dbeafe;
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    background: rgba(37, 99, 235, 0.12);
+}
+
+/* Hide the legacy horizontal management menu. */
+.navbar-nav.me-auto.ms-3.d-flex.flex-row.gap-3 {
+    display: none !important;
+}
+
+.navbar.sticky-top .container-fluid {
+    min-height: 72px;
+}
+
+.navbar.sticky-top .container-fluid {
+    padding-left: 68px !important;
+}
+
+@media (max-width: 991.98px) {
+    body.admin-layout.sidebar-open {
+        padding-left: 72px;
+    }
+
+    .admin-sidebar {
+        width: 72px;
+    }
+
+    .admin-sidebar-brand {
+        height: 72px;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .brand-text,
+    .admin-sidebar-link span,
+    .admin-sidebar-website span {
+        display: none;
+    }
+
+    .admin-sidebar-nav {
+        padding: 10px 8px;
+    }
+
+    .admin-sidebar-link,
+    .admin-sidebar-website {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .admin-sidebar-link i,
+    .admin-sidebar-website i {
+        width: auto;
+        flex-basis: auto;
+        font-size: 20px;
+    }
+
+    .navbar.sticky-top .container-fluid {
+        min-height: 72px;
+    }
+
+    body.sidebar-open .admin-menu-toggle {
+        left: 84px;
+    }
+}

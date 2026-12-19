@@ -1,0 +1,317 @@
+MÔ-ĐUN M1: QUẢN LÝ DỊCH VỤ & DANH MỤC (Service & Category Management)
+Mô-đun chịu trách nhiệm lưu trữ, hiển thị và phân loại toàn bộ danh sách dịch vụ, combo làm đẹp mà Salon/Spa cung cấp.
+
+F1.1: Xem danh sách dịch vụ
+Mô tả chi tiết: Hiển thị danh sách dịch vụ dưới dạng card/grid với hình ảnh, tên dịch vụ, giá tiền (VNĐ) và thời lượng dự kiến (phút).
+Actor sử dụng: Khách hàng
+
+F1.2: Tìm kiếm & Lọc dịch vụ
+Mô tả chi tiết: Cho phép tìm kiếm dịch vụ theo từ khóa hoặc lọc theo từng danh mục nhóm dịch vụ (Gội đầu, Uốn/Nhuộm, Spa,...).
+Actor sử dụng: Khách hàng
+
+F1.3: Xem chi tiết dịch vụ
+Mô tả chi tiết: Hiển thị thông tin chuyên sâu của dịch vụ: mô tả quy trình thực hiện, hình ảnh thực tế, lưu ý và nút đặt lịch nhanh.
+Actor sử dụng: Khách hàng
+
+F1.4: Quản lý danh mục (CRUD)
+Mô tả chi tiết: Tạo mới, sửa thông tin, ẩn/xóa danh mục dịch vụ. Hệ thống kiểm tra ràng buộc dữ liệu nếu danh mục đang chứa dịch vụ.
+Actor sử dụng: Quản trị viên
+
+F1.5: Quản lý dịch vụ (CRUD)
+Mô tả chi tiết: Thêm mới, chỉnh sửa thông tin (giá, thời lượng, ảnh), hoặc ẩn/xóa mềm (Soft Delete) dịch vụ khỏi trang công khai.
+Actor sử dụng: Quản trị viên
+
+MÔ-ĐUN M2: ĐẶT LỊCH & XỬ LÝ LỊCH HẸN (Booking & Appointment Processing)
+Mô-đun trung tâm giải quyết luồng nghiệp vụ đặt lịch, tính toán thời gian, tránh xung đột lịch trình giữa Khách hàng - Nhân viên - Khung giờ của tiệm.
+
+F2.1: Chọn dịch vụ vào phiếu đặt
+Mô tả chi tiết: Cho phép chọn một hoặc nhiều dịch vụ đồng thời, tự động tính toán tổng chi phí tạm tính và tổng thời lượng dự kiến.
+Actor sử dụng: Khách hàng
+
+F2.2: Chọn Ngày & Khung giờ
+Mô tả chi tiết: Chọn ngày hẹn và slot thời gian rảnh. Hệ thống tự động vô hiệu hóa các khung giờ đã bị trùng hoặc nằm ngoài giờ làm việc.
+Actor sử dụng: Khách hàng
+
+F2.3: Chọn Thợ / Nhân viên
+Mô tả chi tiết: Lựa chọn thợ cụ thể theo sở thích hoặc chọn chế độ "Hệ thống tự động sắp xếp".
+Actor sử dụng: Khách hàng
+
+F2.4: Kiểm tra chống trùng lịch
+Mô tả chi tiết: Thuật toán nền chạy kiểm tra thời gian thực: nếu thợ hoặc slot giờ đã bị chiếm trong khoảng thời gian phục vụ, hệ thống sẽ báo lỗi và chặn đặt trùng.
+Actor sử dụng: Hệ thống (Kích hoạt tự động)
+
+F2.5: Điền thông tin & Tóm tắt
+Mô tả chi tiết: Nhập thông tin liên hệ (Họ tên, SĐT, Email, Ghi chú) và xem lại phiếu tóm tắt lịch hẹn trước khi nhấn xác nhận gửi đơn.
+Actor sử dụng: Khách hàng
+
+F2.6: Tạo lịch hẹn Walk-in
+Mô tả chi tiết: Cho phép lễ tân/quản lý tạo đơn trực tiếp tại quầy hoặc qua điện thoại cho khách không đặt trước trên web.
+Actor sử dụng: Quản trị viên
+
+F2.7: Đặt lại dịch vụ (Re-booking)
+Mô tả chi tiết: Tự động lấy lại danh sách dịch vụ và thợ quen từ đơn lịch sử cũ để đưa vào đơn đặt lịch mới mà không cần chọn lại từ đầu.
+Actor sử dụng: Khách hàng
+
+F2.8: Xử lý xung đột lịch thủ công
+Mô tả chi tiết: Hiển thị cảnh báo màu đỏ khi có 2 đơn bị trùng lấp thời gian/thợ và cung cấp công cụ can thiệp dời lịch, đổi thợ hoặc hủy đơn.
+Actor sử dụng: Quản trị viên
+
+MÔ-ĐUN M3: QUẢN LÝ TRẠNG THÁI & TIẾN ĐỘ LỊCH HẸN (Booking Lifecycle & Status)
+Mô-đun đảm bảo theo dõi vòng đời của một đơn lịch hẹn từ lúc khởi tạo đến khi hoàn thành hoặc hủy bỏ.
+
+F3.1: Tra cứu trạng thái đơn
+Mô tả chi tiết: Khách hàng nhập Số điện thoại hoặc Mã đặt lịch (#BKxxx) để xem tiến độ lịch hẹn mà không bắt buộc đăng nhập.
+Actor sử dụng: Khách hang
+
+F3.2: Tiếp nhận & Duyệt lịch
+Mô tả chi tiết: Duyệt chuyển trạng thái đơn từ 'Chờ duyệt' (Pending) sang 'Đã xác nhận' (Confirmed) để khóa lịch chính thức.
+Actor sử dụng: Nhân viên, Quản trị viên
+
+F3.3: Bắt đầu dịch vụ
+Mô tả chi tiết: Chuyển trạng thái đơn sang 'Đang thực hiện' (In-Progress) khi khách đến tiệm và bắt đầu được phục vụ.
+Actor sử dụng: Nhân viên
+
+F3.4: Hoàn tất dịch vụ
+Mô tả chi tiết: Chuyển trạng thái đơn sang 'Đã hoàn thành' (Completed), giải phóng thợ để sẵn sàng đón lượt khách tiếp theo.
+Actor sử dụng: Nhân viên
+
+F3.5: Yêu cầu Hủy lịch
+Mô tả chi tiết: Khách hàng hoặc Nhân viên/Admin yêu cầu hủy đơn kèm lý do. Áp dụng quy tắc kiểm tra điều kiện (VD: Chỉ được hủy trước 2 tiếng).
+Actor sử dụng: Khách hàng, Nhân viên, Quản trị viên
+
+F3.6: Đổi thời gian / Đổi thợ
+Mô tả chi tiết: Thay đổi ngày giờ hoặc thợ phụ trách cho đơn đã đặt. Đơn sau khi đổi sẽ chuyển về trạng thái 'Chờ duyệt' để duyệt lại.
+Actor sử dụng: Khách hàng, Quản trị viên
+
+F3.7: Tra cứu nhật ký đơn (Audit Log)
+Mô tả chi tiết: Xem timeline vết thao tác của đơn: Ai đã duyệt, ai đổi thợ, chuyển trạng thái lúc nào, kèm mốc thời gian (Timestamp).
+Actor sử dụng: Quản trị viên
+
+MÔ-ĐUN M4: QUẢN LÝ NHÂN SỰ & PHÂN CÔNG LỊCH TRỰC (Staff & Shift Management)
+Mô-đun phục vụ công tác quản lý thông tin nhân viên, chia ca làm việc và điều phối nhân sự của Salon/Spa.
+
+F4.1: Xem danh sách & Hồ sơ thợ
+Mô tả chi tiết: Xem danh sách nhân viên, hình ảnh, chuyên môn, tiểu sử giới thiệu và đánh giá từ khách hàng.
+Actor sử dụng: Khách hàng, Quản trị viên
+
+F4.2: Quản lý tài khoản thợ
+Mô tả chi tiết: Thêm tài khoản thợ mới, cập nhật thông tin cá nhân/chuyên môn, hoặc kích hoạt/khóa (Block) tài khoản nhân viên.
+Actor sử dụng: Quản trị viên
+
+F4.3: Xem lịch làm việc cá nhân
+Mô tả chi tiết: Nhân viên xem danh sách lịch hẹn được phân công trong ngày/tuần dưới dạng danh sách hoặc bảng Calendar.
+Actor sử dụng: Nhân viên
+
+F4.4: Xếp ca & Phân công lịch trực
+Mô tả chi tiết: Tạo ma trận ca làm việc (Ca sáng, Ca chiều, Ngày nghỉ) cho từng nhân viên theo tuần/tháng.
+Actor sử dụng: Quản trị viên
+
+F4.5: Đăng ký thời gian bận (Block time)
+Mô tả chi tiết: Nhân viên tự đăng ký khoảng thời gian nghỉ cá nhân đột xuất để hệ thống tạm khóa, không cho khách đặt vào giờ đó.
+Actor sử dụng: Nhân viên
+
+F4.6: Xin chuyển/Đổi ca trực
+Mô tả chi tiết: Nhân viên gửi yêu cầu chuyển giao lịch hẹn hoặc đổi ca làm việc cho đồng nghiệp khác, chờ Admin hoặc đồng nghiệp duyệt.
+Actor sử dụng: Nhân viên
+
+F4.7: Thêm ghi chú kỹ thuật nội bộ
+Mô tả chi tiết: Nhân viên lưu lại ghi chú kỹ thuật sau khi làm xong (VD: Công thức pha thuốc nhuộm, chất tóc) chỉ dành cho nội bộ xem.
+Actor sử dụng: Nhân viên
+
+MÔ-ĐUN M5: QUẢN LÝ KHÁCH HÀNG & TÀI KHOẢN (Customer & Account Management)
+Mô-đun quản lý thông tin người dùng, xác thực đăng nhập và lưu trữ thông tin khách hàng.
+
+F5.1: Đăng ký & Đăng nhập
+Mô tả chi tiết: Đăng ký tài khoản mới bằng SĐT/Email, đăng nhập hệ thống cho từng nhóm vai trò (Khách hàng, Nhân viên, Admin).
+Actor sử dụng: Tất cả Actor
+
+F5.2: Quản lý hồ sơ cá nhân
+Mô tả chi tiết: Thay đổi thông tin cá nhân (Họ tên, SĐT, Email, Ảnh đại diện) và đổi mật khẩu tài khoản.
+Actor sử dụng: Tất cả Actor
+
+F5.3: Xem lịch sử cá nhân
+Mô tả chi tiết: Khách hàng xem lại danh sách tất cả các buổi đặt lịch cũ (Đã hoàn thành hoặc Đã hủy) cùng tổng chi tiêu.
+Actor sử dụng: Khách hàng
+
+F5.4: Quản lý CSDL khách hàng
+Mô tả chi tiết: Admin xem toàn bộ danh sách khách hàng, thống kê số lần đến, số lần hủy/bỏ lịch (No-show).
+Actor sử dụng: Quản trị viên
+
+F5.5: Quản lý Danh sách đen (Blacklist)
+Mô tả chi tiết: Admin đánh dấu/khóa số điện thoại hoặc tài khoản của khách hàng thường xuyên đặt ảo hoặc gian lận.
+Actor sử dụng: Quản trị viên
+
+F5.6: Quản lý phân quyền (RBAC)
+Mô tả chi tiết: Super Admin tạo tài khoản quản trị phụ (Lễ tân, Quản lý) và giới hạn quyền truy cập theo vai trò công việc.
+Actor sử dụng: Quản trị viên
+
+MÔ-ĐUN M6: ĐÁNH GIÁ, PHẢN HỒI & THÔNG BÁO (Review & Notification)
+Mô-đun tăng cường tương tác khách hàng, nhắc lịch hẹn và quản lý chất lượng dịch vụ.
+
+F6.1: Đánh giá & Phản hồi
+Mô tả chi tiết: Khách hàng chấm điểm số sao (1-5 sao) và để lại bình luận cho đơn hàng đã có trạng thái 'Đã hoàn thành'.
+Actor sử dụng: Khách hàng
+
+F6.2: Xem đánh giá cá nhân
+Mô tả chi tiết: Nhân viên xem điểm sao trung bình và đọc phản hồi từ khách hàng dành cho mình để nâng cao chất lượng dịch vụ.
+Actor sử dụng: Nhân viên
+
+F6.3: Quản lý & Moderation đánh giá
+Mô tả chi tiết: Admin xem danh sách đánh giá, lọc theo số sao/thợ, và ẩn các bình luận có nội dung vi phạm quy chuẩn.
+Actor sử dụng: Quản trị viên
+
+F6.4: Nhắc lịch hẹn tự động
+Mô tả chi tiết: Tác vụ tự động gửi thông báo qua Web hoặc Email trước giờ hẹn (VD: Trước 2 tiếng) để tránh khách quên lịch.
+Actor sử dụng: Hệ thống (Khách hàng nhận)
+
+F6.5: Thông báo thời gian thực
+Mô tả chi tiết: Tự động phát thông báo chuông (Notification) cho Nhân viên khi có lịch hẹn mới được gán cho họ.
+Actor sử dụng: Hệ thống (Nhân viên nhận)
+
+MÔ-ĐUN M7: THỐNG KÊ & BÁO CÁO (Analytics & Reporting)
+Mô-đun tổng hợp dữ liệu giúp chủ tiệm và nhân viên đánh giá hiệu quả kinh doanh và năng suất làm việc.
+
+F7.1: Dashboard tổng quan
+Mô tả chi tiết: Trang chủ quản trị hiển thị các thẻ chỉ số thời gian thực: Số đơn trong ngày, đơn chờ duyệt, doanh thu tạm tính, biểu đồ.
+Actor sử dụng: Quản trị viên
+
+F7.2: Báo cáo doanh thu & Lịch hẹn
+Mô tả chi tiết: Báo cáo chi tiết tổng số lịch đặt, tỷ lệ hoàn thành/hủy đơn và biểu đồ tăng trưởng doanh thu theo ngày/tuần/tháng.
+Actor sử dụng: Quản trị viên
+
+F7.3: Báo cáo hiệu suất nhân sự
+Mô tả chi tiết: Báo cáo so sánh số ca phục vụ, số giờ làm và điểm đánh giá trung bình của từng nhân viên/thợ.
+Actor sử dụng: Quản trị viên
+
+F7.4: Xem báo cáo năng suất cá nhân
+Mô tả chi tiết: Nhân viên xem thống kê tổng số ca đã hoàn thành và đánh giá của bản thân trong tháng để đối soát hoa hồng.
+Actor sử dụng: Nhân viên
+
+F7.5: Xuất dữ liệu (Export)
+Mô tả chi tiết: Cho phép xuất các bảng báo cáo thống kê ra định dạng file Excel (.xlsx) hoặc CSV để phục vụ lưu trữ.
+Actor sử dụng: Quản trị viên
+
+MÔ-ĐUN M8: CẤU HÌNH HỆ THỐNG & THƯƠNG HIỆU (System Configuration)
+Mô-đun cho phép chỉnh sửa thông tin tiệm và các quy tắc vận hành chung của toàn bộ hệ thống.
+
+F8.1: Cấu hình thời gian vận hành
+Mô tả chi tiết: Thiết lập khung giờ mở/đóng cửa hằng ngày, bước thời gian (Slot duration), ngày nghỉ lễ/nghỉ đột xuất của Salon.
+Actor sử dụng: Quản trị viên
+
+F8.2: Cấu hình quy tắc đặt/hủy lịch
+Mô tả chi tiết: Cài đặt thời gian đặt trước tối thiểu, thời gian giới hạn cho phép hủy lịch (VD: Hủy trước tối thiểu 120 phút).
+Actor sử dụng: Quản trị viên
+
+F8.3: Chỉnh sửa thông tin cửa hàng
+Mô tả chi tiết: Cập nhật Tên tiệm, Địa chỉ, Hotline, Email, Link Google Maps, Logo, Banner hiển thị trên trang công khai.
+Actor sử dụng: Quản trị viên
+
+
+
+
+Tạo 1 lần nhân viên ca 1 tháng
+Tich hop QR thanh toan
+giao dien trang chu bo sung them hinh anh don dieu -
+Giao dien admin may cai nut chuc nang thanh 1 icon dòng dọc -
+
+
+
+24. (Live Preview	Khi thay đổi ngày/thứ/NV trong form xếp ca → xem dòng "✨ Dự kiến..." có cập nhật đúng) Khnôg biêt, laà ơn giải thích để tôi hiêu
+
+
+
+(Phân luồng theo vai trò. Login admin→admin, login staff→staff portal, login customer→profile.php)
+
+Blacklist chặn đặt lịch	Thêm 1 SĐT vào blacklist → ra trang booking → đặt lịch bằng SĐT đó → xem có bị chặn không
+
+
+/admin/reviews.php ( Lọc theo trạng thái ->Lọc "Approved" / "Hidden" / "Pending"). Tôi không biết có hay chưa nữa.
+
+Cập nhật trạng thái rõ ràng Nếu có dropdown chọn trạng thái → đổi sang Pending/Hidden/Approved → Lưu
+
+33(⚠️ Staff chưa liên kết thợ	Admin tạo TK role=staff không chọn liên kết thợ → login TK đó → vào /staff/analytics.php → xem có hiện số liệu của thợ khác không (code tự gán thợ #1 nếu không tìm thấy)). Cái đó không biết vì chỉ riêng staff Minh Nguyễn là có role
+
+(Staff vào thống kê admin (Login staff → vào /admin/analytics.php → phải bị chuyển về cổng staff).Cái đó phải bị chặn vào admin trừ khi phải thoát logout rồi login admin mới vô được, Cái này đột nhiên vô admin khi chưa có logout)
+
+(Staff xuất file admin qua link (Login staff → dán link /admin/analytics.php?export=revenue_csv → phải bị chặn, không tải được file). Cái này đang staff page, mà đã dán link kêt xuất ra file thật sự, lẽ ra phải bị chăn trừ khi vô admin mới xuất ra được)
+
+
+(Giới hạn tự hủy lịch trực tuyến (Cài đặt = 2 tiếng → Lưu. Vào /pages/my_appointments.php tìm một đơn hẹn sắp diễn ra trong vòng dưới 2 tiếng → Bấm "Hủy lịch" → xem có bị chặn và thông báo yêu cầu gọi Hotline không). Này có lỗi. Phải chặn hủy khi dưới tiếng ấy, nhưng lại hủy được mới lạ)
+
+(Cài đặt = 3 giờ → Lưu. Ra trang /pages/booking.php chọn ngày Hôm nay và chọn khung giờ chỉ cách hiện tại 30 phút → Đặt lịch → xem có bị chặn và báo lỗi "Vui lòng đặt lịch trước tối thiểu 3 tiếng" không). Lẽ ra phải chặn đặt lịch hẹn khi dưới 3 giờ. Mà lại đặt thành công.
+
+(Đổi tên Salon & Slogan	Đổi tên thành "Beauty Salon VIP", Slogan mới → Bấm Lưu → Ra trang chủ (/index.php), trang Dịch vụ (/pages/services.php), Chuyên viên (/pages/staff.php) → kiểm tra tiêu đề và footer có đổi theo không).Có vấn đề tí. Không thấy Beauty Salon ở trang chủ index ở đâu cả. Riêng Services và staff là thấy được
+
+(Cập nhật link MXH (Facebook, Zalo, Maps)	Điền link Facebook, Zalo, Google Maps → Lưu → Kiểm tra xem đường link có được lưu đúng vào DB). Không biết
+
+(Upload file sai định dạng. Thử tải lên một file không phải ảnh (VD: file .txt hoặc .pdf) ở ô Logo/Banner → xem hệ thống có lọc đuôi mở rộng để từ chối file lạ không). Điều chiỉnh đi
+
+(Lễ tân (Receptionist) truy cập	Nếu có tài khoản vai trò receptionist → vào /admin/settings.php → kiểm tra có bị báo lỗi 403 - Giới hạn quyền truy cập (vì hàm check_admin_permission(['admin', 'manager']) chỉ cho phép admin/manager) không). Không biêt
+
+Giao diện, cần nhìn dễ chịu, đa dạng.
+
+MA TRẬN PHÂN QUYỀN TRUY CẬP (ACCESS MATRIX)
+
+M1: Quản lý Dịch vụ & Danh mục
+
+Khách hàng: Xem, Tìm kiếm
+
+Nhân viên: Xem
+
+Quản trị viên: Full Quyền (CRUD)
+
+M2: Đặt lịch & Xử lý Lịch hẹn
+
+Khách hàng: Tạo đơn, Chọn slot
+
+Nhân viên: Xem lịch gán
+
+Quản trị viên: Tạo Walk-in, Xử lý xung đột
+
+M3: Quản lý Trạng thái Lịch hẹn
+
+Khách hàng: Xem, Yêu cầu Hủy
+
+Nhân viên: Cập nhật tiến độ
+
+Quản trị viên: Full Quyền, Xem Audit Log
+
+M4: Quản lý Nhân sự & Lịch trực
+
+Khách hàng: Xem profile thợ
+
+Nhân viên: Đăng ký bận, Đổi ca
+
+Quản trị viên: Phân ca, Quản lý tài khoản
+
+M5: Quản lý Khách hàng & Tài khoản
+
+Khách hàng: Đăng ký, Xem lịch sử
+
+Nhân viên: Quản lý tài khoản cá nhân
+
+Quản trị viên: Quản lý Khách, Blacklist, RBAC
+
+M6: Đánh giá, Phản hồi & Thông báo
+
+Khách hàng: Gửi đánh giá, Nhận nhắc
+
+Nhân viên: Xem đánh giá cá nhân
+
+Quản trị viên: Quản lý/Ẩn đánh giá
+
+M7: Thống kê & Báo cáo
+
+Khách hàng: Không truy cập
+
+Nhân viên: Xem năng suất cá nhân
+
+Quản trị viên: Xem Dashboard, Xuất Excel
+
+M8: Cấu hình Hệ thống & Thương hiệu
+
+Khách hàng: Không truy cập
+
+Nhân viên: Không truy cập
+
+Quản trị viên: Full Quyền Cấu hình

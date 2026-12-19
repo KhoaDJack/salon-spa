@@ -1,0 +1,443 @@
+(@startuml
+title User Flow 1: Xem danh sách dịch vụ (Khách hàng)
+
+skinparam ConditionEndStyle hline
+skinparam Style strictuml
+
+start
+:Khách hàng truy cập Trang chủ / Trang Dịch vụ;
+:Hệ thống lấy danh sách dịch vụ active từ CSDL;
+
+if (Có dịch vụ trong hệ thống?) then (Có)
+  :Hệ thống hiển thị danh sách dạng lưới (Grid/List);
+  :Mỗi card hiển thị: Tên, Hình ảnh, Giá tiền (VNĐ), Thời lượng (Phút);
+  :Khách hàng cuộn xem danh sách;
+else (Không)
+  :Hệ thống hiển thị thông báo "Hiện chưa có dịch vụ nào";
+endif
+
+stop
+@enduml)
+
+
+(@startuml
+title User Flow 2: Xem chi tiết dịch vụ (Khách hàng)
+
+start
+:Khách hàng đang ở danh sách dịch vụ;
+:Khách hàng bấm vào một dịch vụ cụ thể;
+:Hệ thống gửi yêu cầu lấy thông tin chi tiết dịch vụ (Service ID);
+
+if (Dịch vụ tồn tại & hợp lệ?) then (Có)
+  :Hệ thống mở trang/popup Chi tiết dịch vụ;
+  :Hiển thị: Tên, Mô tả đầy đủ, Quy trình thực hiện, Giá, Thời lượng, Ảnh phóng to;
+  :Hiển thị nút "Đặt lịch ngay";
+  
+  if (Khách hàng bấm "Đặt lịch ngay"?) then (Có)
+    :Chuyển hướng sang quy trình Đặt lịch hẹn với dịch vụ đã chọn;
+  else (Không)
+    :Khách hàng tiếp tục xem hoặc đóng popup;
+  endif
+else (Không)
+  :Hệ thống báo lỗi "Dịch vụ không tồn tại hoặc đã bị ẩn";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 3: Xem danh sách nhân viên/thợ (Khách hàng)
+
+start
+:Khách hàng truy cập trang "Đội ngũ nhân viên";
+:Hệ thống truy vấn danh sách thợ/nhân viên đang làm việc;
+
+if (Có danh sách nhân viên?) then (Có)
+  :Hệ thống hiển thị danh sách nhân viên;
+  :Hiển thị thông tin: Ảnh đại diện, Họ tên, Kỹ năng/Chuyên môn chính;
+  :Khách hàng xem thông tin thợ để lựa chọn;
+else (Không)
+  :Hệ thống hiển thị thông báo "Chưa có thông tin nhân viên";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 4: Tìm kiếm & Lọc dịch vụ (Khách hàng)
+
+start
+:Khách hàng ở trang Danh sách dịch vụ;
+
+fork
+  :Khách hàng nhập từ khóa vào ô tìm kiếm;
+fork again
+  :Khách hàng chọn một Danh mục dịch vụ (VD: Uốn/Nhuộm, Spa);
+end fork
+
+:Hệ thống xử lý truy vấn tìm kiếm / lọc;
+
+if (Tìm thấy kết quả phù hợp?) then (Có)
+  :Hệ thống cập nhật và hiển thị các dịch vụ thỏa mãn điều kiện;
+else (Không)
+  :Hệ thống hiển thị thông báo "Không tìm thấy dịch vụ phù hợp";
+  :Gợi ý khách hàng thử lại với từ khóa/danh mục khác;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 5: Chọn dịch vụ vào phiếu đặt lịch (Khách hàng)
+
+start
+:Khách hàng bấm nút "Thêm/Chọn dịch vụ";
+:Hệ thống đưa dịch vụ vào Phiếu đặt lịch (Giỏ hàng dịch vụ);
+
+repeat
+  :Hệ thống tính toán lại Tạm tính:
+  - Danh sách dịch vụ đã chọn
+  - Tổng chi phí dự kiến
+  - Tổng thời lượng ước tính;
+  :Hiển thị widget tóm tắt dịch vụ đã chọn;
+
+  if (Khách hàng muốn chọn thêm dịch vụ khác?) then (Có)
+    :Khách hàng chọn thêm dịch vụ mới;
+  else if (Khách hàng muốn xóa dịch vụ?) then (Có)
+    :Khách hàng bấm xóa 1 dịch vụ khỏi phiếu;
+  else (Không)
+    break
+  endif
+repeat while (Tiếp tục điều chỉnh?)
+
+if (Danh sách dịch vụ đã chọn > 0?) then (Có)
+  :Khách hàng bấm nút "Tiếp tục" (Chuyển sang chọn Ngày & Giờ);
+else (Không)
+  :Vô hiệu hóa nút "Tiếp tục" / Yêu cầu chọn ít nhất 1 dịch vụ;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 6: Chọn ngày và khung giờ đặt lịch (Khách hàng)
+
+start
+:Khách hàng mở bộ lịch (DatePicker);
+:Khách hàng chọn Ngày hẹn mong muốn;
+
+if (Ngày chọn hợp lệ?) then (Ngày trong tương lai / Hôm nay)
+  :Hệ thống lấy danh sách các khung giờ (Slot) hoạt động trong ngày;
+  :Hệ thống ẩn hoặc vô hiệu hóa các slot đã qua hoặc đã hết chỗ;
+  :Hiển thị danh sách các Slot giờ khả dụng (Active);
+  :Khách hàng chọn một Khung giờ phù hợp;
+else (Ngày trong quá quá quá quá / Ngày tiệm nghỉ)
+  :Hệ thống báo lỗi "Ngày được chọn không hợp lệ hoặc tiệm đóng cửa";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 7: Chọn nhân viên / thợ phục vụ (Khách hàng)
+
+start
+:Khách hàng đến bước Chọn Nhân viên;
+:Hệ thống kiểm tra danh sách thợ có ca trực và rảnh trong khung giờ đã chọn;
+
+if (Khách hàng chọn thợ cụ thể?) then (Có)
+  :Hệ thống hiển thị danh sách các thợ khả dụng;
+  :Khách hàng bấm chọn Thợ A;
+  :Hệ thống gán Thợ A vào đơn đặt lịch;
+else (Không - Chọn "Tự động sắp xếp")
+  :Hệ thống gắn nhãn "Tùy chọn thợ tự động";
+  :Hệ thống sẽ tự gán thợ phù hợp còn rảnh khi chốt đơn;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 8: Kiểm tra chống trùng lịch (Khách hàng)
+
+start
+:Khách hàng chọn Dịch vụ (Thời lượng X phút) + Ngày + Giờ (H:M) + Thợ A;
+:Hệ thống tính toán thời gian kết thúc = H:M + X phút;
+:Hệ thống truy vấn CSDL kiểm tra xung đột thời gian của Thợ A;
+
+if (Thợ A có lịch bị chồng lấp trong khoảng [H:M đến H:M + X]?) then (Có trùng lịch)
+  :Hệ thống báo lỗi "Khung giờ/Nhân viên này đã có lịch đặt";
+  :Hệ thống gợi ý chọn Khung giờ khác hoặc Thợ khác;
+else (Không trùng lịch)
+  :Hệ thống giữ chỗ tạm thời cho khung giờ đã chọn;
+  :Chuyển sang bước tiếp theo;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 9: Điền thông tin cá nhân (Khách hàng)
+
+start
+:Khách hàng đến bước Nhập thông tin liên hệ;
+:Khách hàng nhập Họ tên, Số điện thoại, Email, Ghi chú;
+:Khách hàng bấm "Xác nhận thông tin";
+
+if (Thông tin đầy đủ & SĐT đúng định dạng?) then (Hợp lệ)
+  :Hệ thống lưu thông tin liên hệ vào bộ nhớ tạm của đơn;
+  :Chuyển sang màn hình tóm tắt;
+else (Không hợp lệ)
+  :Hệ thống đánh dấu các trường lỗi (VD: SĐT thiếu số, chưa nhập tên);
+  :Yêu cầu khách hàng nhập lại;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 10: Xem tóm tắt & Xác nhận đặt lịch (Khách hàng)
+
+start
+:Hệ thống tổng hợp và hiển thị màn hình Tóm tắt lịch hẹn;
+:Hiển thị chi tiết: Dịch vụ, Thợ, Ngày/Giờ, Tổng tiền, Thông tin cá nhân;
+
+if (Khách hàng kiểm tra thông tin) then (Đúng hết)
+  :Khách hàng bấm "Xác nhận đặt lịch";
+  :Hệ thống tiến hành lưu đơn đặt hẹn vào CSDL với trạng thái 'Chờ duyệt';
+  :Chuyển sang trang Nhận thông báo thành công;
+else (Muốn chỉnh sửa)
+  :Khách hàng bấm "Quay lại";
+  :Hệ thống điều hướng về bước trước (vẫn giữ nguyên thông tin đã chọn);
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 11: Nhận thông báo đặt lịch thành công (Khách hàng)
+
+start
+:Hệ thống xử lý lưu đơn đặt lịch thành công;
+:Hệ thống tạo Mã đặt lịch duy nhất (Booking ID);
+:Chuyển hướng đến màn hình "Đặt lịch thành công";
+
+:Hiển thị màn hình xác nhận:
+- Mã đặt lịch (VD: #BK1002)
+- Thông tin dịch vụ, thợ, ngày giờ hẹn
+- Trạng thái ban đầu: 'Chờ duyệt';
+
+fork
+  :Khách hàng lưu/chụp lại Mã đặt lịch;
+fork again
+  :Khách hàng bấm nút "Tra cứu lịch hẹn";
+fork again
+  :Khách hàng bấm nút "Quay về trang chủ";
+end fork
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 12: Tra cứu lịch hẹn cá nhân (Khách hàng)
+
+start
+:Khách hàng truy cập trang "Tra cứu lịch hẹn";
+:Khách hàng nhập Số điện thoại hoặc Mã đặt lịch;
+:Khách hàng bấm nút "Tra cứu";
+
+:Hệ thống tìm kiếm trong CSDL;
+
+if (Tìm thấy dữ liệu phù hợp?) then (Có)
+  :Hệ thống hiển thị danh sách các lịch hẹn tương ứng;
+  :Hiển thị chi tiết: Mã lịch, Ngày giờ, Thợ, Dịch vụ, Tổng tiền, Trạng thái;
+else (Không)
+  :Hệ thống hiển thị thông báo:
+  "Không tìm thấy thông tin lịch hẹn phù hợp";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 13: Theo dõi trạng thái lịch hẹn (Khách hàng)
+
+start
+:Khách hàng mở danh sách lịch hẹn cá nhân;
+:Hệ thống lấy trạng thái thời gian thực từ CSDL;
+
+:Hiển thị nhãn trạng thái (Badge màu) tương ứng:
+- 'Chờ duyệt' (Màu vàng/cam)
+- 'Đã xác nhận' (Màu xanh dương)
+- 'Đang thực hiện' (Màu tím)
+- 'Đã hoàn thành' (Màu xanh lá)
+- 'Đã hủy' (Màu đỏ);
+
+if (Trạng thái thay đổi do Admin/Thợ cập nhật?) then (Có)
+  :Tải lại trang hoặc cập nhật giao diện hiển thị trạng thái mới nhất;
+else (Không)
+  :Giữ nguyên trạng thái hiển thị hiện tại;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 14: Yêu cầu Hủy lịch hẹn (Khách hàng)
+
+start
+:Khách hàng xem chi tiết lịch hẹn cá nhân;
+
+if (Trạng thái là 'Chờ duyệt' HOẶC 'Đã xác nhận'?) then (Được phép hủy)
+  if (Thời gian hiện tại trước giờ hẹn >= 2 tiếng?) then (Hợp lệ)
+    :Hiển thị nút "Hủy lịch hẹn";
+    :Khách hàng bấm nút "Hủy lịch hẹn";
+    :Hệ thống hiển thị popup yêu cầu nhập Lý do hủy;
+    :Khách hàng nhập lý do và bấm "Xác nhận hủy";
+    
+    :Hệ thống cập nhật trạng thái lịch hẹn thành 'Đã hủy';
+    :Giải phóng khung giờ và thợ phục vụ;
+    :Hiển thị thông báo "Đã hủy lịch hẹn thành công";
+  else (Quá hạn)
+    :Vô hiệu hóa nút Hủy / Báo lỗi "Không thể hủy lịch sát giờ hẹn (dưới 2 tiếng)";
+  endif
+else (Trạng thái khác)
+  :Không hiển thị nút "Hủy lịch hẹn";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 15: Đăng ký / Đăng nhập tài khoản (Khách hàng)
+
+start
+:Khách hàng mở trang Đăng ký / Đăng nhập;
+
+if (Khách hàng chọn thao tác nào?) then (Đăng ký)
+  :Khách hàng nhập Họ tên, SĐT, Mật khẩu;
+  :Hệ thống kiểm tra SĐT đã tồn tại chưa;
+  if (SĐT chưa tồn tại?) then (Hợp lệ)
+    :Tạo tài khoản mới trong CSDL;
+    :Thông báo đăng ký thành công và tự động đăng nhập;
+  else (Đã tồn tại)
+    :Báo lỗi "Số điện thoại này đã được đăng ký";
+  endif
+else (Đăng nhập)
+  :Khách hàng nhập SĐT và Mật khẩu;
+  :Hệ thống xác thực thông tin đăng nhập;
+  if (Thông tin chính xác?) then (Thành công)
+    :Lưu phiên đăng nhập (Session/Token);
+    :Chuyển hướng đến Trang cá nhân;
+  else (Sai thông tin)
+    :Báo lỗi "Số điện thoại hoặc mật khẩu không chính xác";
+  endif
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 16: Xem lịch sử đặt lịch (Khách hàng)
+
+start
+:Khách hàng (Đã đăng nhập) truy cập Trang cá nhân;
+:Khách hàng chọn mục "Lịch sử đặt lịch";
+:Hệ thống truy vấn CSDL lấy danh sách các đơn của khách hàng có trạng thái 'Đã hoàn thành' hoặc 'Đã hủy';
+
+if (Có lịch sử đặt lịch?) then (Có)
+  :Hệ thống sắp xếp danh sách theo thời gian mới nhất lên đầu;
+  :Hiển thị chi tiết: Ngày giờ, Tên dịch vụ, Thợ phục vụ, Tổng tiền, Trạng thái;
+else (Không)
+  :Hệ thống hiển thị thông báo "Bạn chưa có lịch sử đặt dịch vụ nào";
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 17: Đặt lại dịch vụ từ lịch sử (Khách hàng)
+
+start
+:Khách hàng ở mục "Lịch sử đặt lịch";
+:Khách hàng tìm đến một đơn cũ muốn đặt lại và bấm nút "Đặt lại (Re-book)";
+:Hệ thống lấy thông tin từ đơn cũ:
+- Danh sách dịch vụ
+- Thợ phục vụ (nếu còn hoạt động);
+
+:Hệ thống tự động đưa các dịch vụ đó vào Phiếu đặt lịch hiện tại;
+:Chuyển hướng người dùng sang bước Chọn Ngày & Khung giờ mới;
+:Khách hàng chọn ngày giờ mới và tiến hành xác nhận đặt lịch như bình thường;
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 18: Yêu cầu đổi lịch hẹn (Khách hàng)
+
+start
+:Khách hàng mở chi tiết đơn đặt lịch cá nhân;
+
+if (Trạng thái đơn là 'Chờ duyệt' HOẶC 'Đã xác nhận'?) then (Hợp lệ)
+  :Khách hàng bấm nút "Đổi lịch / Đổi thợ";
+  :Hệ thống hiển thị giao diện chọn lại: Ngày mới, Giờ mới, Thợ mới;
+  :Khách hàng chọn thông tin thay đổi;
+  :Hệ thống kiểm tra chống trùng lịch cho khung giờ mới;
+  
+  if (Khung giờ mới trống & hợp lệ?) then (Không trùng)
+    :Khách hàng bấm "Xác nhận thay đổi";
+    :Hệ thống cập nhật thông tin mới vào đơn;
+    :Hệ thống tự động đổi trạng thái đơn về 'Chờ duyệt' để Admin/Thợ duyệt lại;
+    :Thông báo "Gửi yêu cầu đổi lịch thành công";
+  else (Bị trùng lịch)
+    :Hệ thống báo lỗi "Khung giờ hoặc thợ này đã có người đặt, vui lòng chọn thời điểm khác";
+  endif
+else (Trạng thái khác)
+  :Không cho phép đổi lịch (Đơn đang thực hiện, đã hoàn thành hoặc đã hủy);
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 19: Nhận nhắc lịch hẹn (Khách hàng)
+
+start
+:Hệ thống chạy tác vụ nền (Cron job / Lịch trình) quét các đơn 'Đã xác nhận';
+
+if (Đến thời điểm cần nhắc lịch trước giờ hẹn - VD: 2 tiếng?) then (Đến giờ)
+  :Hệ thống tạo thông báo nhắc lịch cho khách hàng;
+  fork
+    :Hiển thị thông báo (Notification) trên giao diện web khi khách đăng nhập;
+  fork again
+    :Gửi email nhắc lịch đến địa chỉ email của khách (nếu có đăng ký);
+  end fork
+  :Nội dung ghi rõ: Thời gian hẹn, Địa chỉ tiệm, Thợ phục vụ, Mã lịch hẹn;
+else (Chưa tới giờ)
+  :Hệ thống tiếp tục chờ;
+endif
+
+stop
+@enduml)
+
+(@startuml
+title User Flow 20: Đánh giá dịch vụ (Khách hàng)
+
+start
+:Khách hàng xem lại đơn hàng trong mục Lịch sử;
+
+if (Trạng thái đơn là 'Đã hoàn thành' VÀ chưa đánh giá trước đó?) then (Được phép đánh giá)
+  :Hiển thị nút "Đánh giá dịch vụ";
+  :Khách hàng bấm nút và mở Form đánh giá;
+  :Khách hàng chọn Số sao (1 đến 5 sao) và nhập Nội dung nhận xét;
+  :Khách hàng bấm "Gửi đánh giá";
+  
+  :Hệ thống lưu đánh giá vào CSDL liên kết với Nhân viên và Dịch vụ đó;
+  :Cập nhật điểm trung bình của Nhân viên;
+  :Hiển thị thông báo "Cảm ơn bạn đã gửi đánh giá";
+else (Không đủ điều kiện)
+  :Không hiển thị nút đánh giá (hoặc báo "Đơn này đã được đánh giá rồi");
+endif
+
+stop
+@enduml)

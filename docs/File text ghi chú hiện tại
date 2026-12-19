@@ -1,0 +1,69 @@
+1. Tóm tắt đề tài (Abstract) 
+Đề tài "Website Quản lý Lịch hẹn & Dịch vụ Tiệm Tóc / Spa" nhằm xây dựng một ứng dụng web giúp tối ưu hóa quy trình đặt lịch hẹn cho khách hàng và hỗ trợ quản lý vận hành cửa hàng hiệu quả. Hệ thống cho phép khách hàng chủ động tra cứu dịch vụ, lựa chọn nhân viên phục vụ và đăng ký khung giờ phù hợp ngay trên nền tảng online. Về phía cửa hàng, hệ thống hỗ trợ chủ spa/tiệm tóc dễ dàng theo dõi, duyệt/hủy lịch hẹn, quản lý danh mục dịch vụ, thông tin nhân viên và kiểm soát tình trạng trùng lịch. Đồ án tập trung giải quyết bài toán thực tế, đảm bảo tính khả thi cao đối với thời gian triển khai 2 tháng. 
+ 
+2. Mục tiêu chung 
+Mục tiêu ứng dụng: Triển khai thành công một trang web thương mại/dịch vụ hoàn chỉnh, đáp ứng tốt nhu cầu đặt lịch online của người dùng và quản lý công việc nội bộ của cửa hàng. 
+ 
+Mục tiêu học thuật/kỹ năng cho sinh viên: 
+ 
+Củng cố và vận dụng kiến thức về lập trình web (Frontend, Backend và CSDL). 
+ 
+Hiểu và xử lý được logic kiểm tra xung đột thời gian (tránh trùng lịch hẹn). 
+ 
+Luyện tập kỹ năng phân tích thiết kế hệ thống cơ bản (ERD, Use Case) và hoàn thành một sản phẩm chạy thực tế đúng hạn. 
+ 
+3. Kết quả mong đợi (Deliverables) 
+Sản phẩm Web App: 
+ 
+Giao diện Khách hàng (Client): 
+ 
+Duyệt xem danh sách dịch vụ, giá tiền, thời lượng thực hiện. 
+ 
+Đặt lịch hẹn chọn ngày, giờ, dịch vụ và nhân viên phục vụ (nếu có). 
+ 
+Xem danh sách và trạng thái các lịch hẹn cá nhân (Chờ duyệt, Đã xác nhận, Đã hoàn thành, Đã hủy). 
+ 
+Giao diện Quản trị (Admin/Nhân viên): 
+ 
+Đăng nhập/Phân quyền (Admin - Quản lý, Nhân viên). 
+ 
+Quản lý Lịch hẹn: Tiếp nhận, duyệt, chuyển trạng thái hoặc hủy lịch. 
+ 
+Quản lý Danh mục Dịch vụ (Thêm, sửa, xóa dịch vụ, giá tiền, thời lượng). 
+ 
+Quản lý Nhân viên (Thêm/sửa thông tin thợ, ca làm việc). 
+ 
+Thống kê cơ bản: Đếm số lịch hẹn theo ngày/tuần, danh sách lịch hẹn hôm nay. 
+ 
+Bài báo cáo đồ án & Đóng gói: 
+ 
+Quyển báo cáo đồ án tốt nghiệp trình bày rõ ràng: Khảo sát bài toán, sơ đồ CSDL (ERD), giao diện và kết quả đạt được. 
+ 
+Mã nguồn (Source code) hoàn chỉnh, chạy ổn định, không có lỗi rào cản chính (blocker). 
+ 
+4. Công nghệ sử dụng (Đề xuất vừa sức) 
+Để phù hợp với sinh viên hệ liên thông có học lực hơi yếu và triển khai trong 2 tháng, thầy/cô nên hướng dẫn chọn bộ công nghệ phổ biến, nhiều tài liệu tham khảo và dễ debug: 
+ 
+Frontend (Giao diện): 
+HTML5, CSS3, JavaScript (Pure JS hoặc jQuery). 
+ 
+Framework UI: Bootstrap 5 hoặc Tailwind CSS (giúp sinh viên dựng giao diện nhanh, phản hồi tốt trên mobile/desktop mà không mất quá nhiều thời gian viết CSS thủ công). 
+ 
+Backend (Xử lý logic): 
+ 
+Phương án 1 (Dễ học nhất): PHP (Pure PHP / Laravel) — rất phù hợp với sinh viên yếu/liên thông. 
+ 
+Phương án 2: Node.js (Express.js) hoặc Python (Django/Flask) — nếu sinh viên đã từng tiếp xúc trên lớp. 
+ 
+Database (Cơ sở dữ liệu): 
+ 
+MySQL hoặc MariaDB (sử dụng công cụ quản lý như phpMyAdmin hoặc DBeaver giúp sinh viên dễ thao tác dữ liệu trực quan). 
+ 
+Công cụ bổ trợ (Tuỳ chọn): 
+ 
+FullCalendar.js (Thư viện JS dựng giao diện lịch đặt rất đẹp và nhanh, dễ tích hợp
+
+
+Hiện tại:
+
+Ngày 12 tháng 12 :(Dùng MariDB via HeidiSQL, và đang thực hiện PHP 8.5.11 đã cài vài ngày trước)
